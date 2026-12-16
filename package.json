@@ -2,6 +2,7 @@
   "name": "aegis-tool-theme",
   "private": true,
   "version": "1.0.0",
+  "homepage": "https://jhamanas.github.io/aegisflipper0themedemo/",
   "type": "module",
   "scripts": {
     "dev": "vite",
