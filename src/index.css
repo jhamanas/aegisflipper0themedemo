@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --hw-chassis: #090b0e;
+  --hw-panel: #12161d;
+  --hw-panel-elevated: #1a2029;
+  --hw-signal: #ff7a00;
+  --hw-signal-muted: #b85400;
+  --hw-lcd-bg: #ff8c1a;
+  --hw-lcd-ink: #120b03;
+  --hw-ink: #f2f4f8;
+  --hw-ink-muted: #98a2b3;
+  --hw-secondary: #2bff88;
+}
+
+@theme {
+  --color-chassis: var(--hw-chassis);
+  --color-panel: var(--hw-panel);
+  --color-panel-elevated: var(--hw-panel-elevated);
+  --color-signal: var(--hw-signal);
+  --color-signal-muted: var(--hw-signal-muted);
+  --color-lcd-bg: var(--hw-lcd-bg);
+  --color-lcd-ink: var(--hw-lcd-ink);
+  --color-ink: var(--hw-ink);
+  --color-ink-muted: var(--hw-ink-muted);
+  --color-secondary: var(--hw-secondary);
+
+  --font-display: "Chakra Petch", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html,
+body {
+  background-color: var(--hw-chassis);
+  color: var(--hw-ink);
+  font-family: var(--font-mono);
+  scroll-behavior: smooth;
+}
+
+/* ESD Anti-Static Workbench Mat Grid */
+.esd-mat-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--hw-signal) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--hw-signal) 8%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--hw-signal) 12%, transparent), transparent 62%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+/* Subtle LCD Pixel Matrix Overlay */
+.lcd-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(18, 11, 3, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 11, 3, 0.1) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Scanline overlay for CRT/LCD screens */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Tactile hardware button bezel shadow */
+.hw-keycap {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 3px 0 rgba(0, 0, 0, 0.65);
+}
+
+.hw-keycap:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hw-chassis);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--hw-signal) 38%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hw-signal);
+}
