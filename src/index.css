@@ -36,6 +36,39 @@ body {
   color: var(--hw-ink);
   font-family: var(--font-mono);
   scroll-behavior: smooth;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  a[href] {
+    -webkit-user-drag: element;
+  }
+
+  a[href] img,
+  a[href] svg {
+    pointer-events: none;
+  }
+
+  img,
+  svg {
+    -webkit-user-drag: none;
+  }
 }
 
 /* ESD Anti-Static Workbench Mat Grid */

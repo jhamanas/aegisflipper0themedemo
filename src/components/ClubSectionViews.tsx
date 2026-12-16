@@ -61,6 +61,7 @@ function MemberPortrait({ member }: { member: AegisMember }) {
         src={member.imageUrl}
         alt={member.name}
         loading="lazy"
+        draggable={false}
         onError={() => setImgFailed(true)}
         className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
       />
@@ -406,6 +407,7 @@ export function EventsSectionView() {
                   src={evt.thumbnail}
                   alt={evt.title}
                   loading="lazy"
+                  draggable={false}
                   className="max-h-full max-w-full rounded object-contain"
                 />
               </div>
@@ -617,6 +619,7 @@ export function AchievementsSectionView() {
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
+                  draggable={false}
                   className="max-h-full max-w-full rounded object-contain transition-transform duration-300"
                 />
               </div>
@@ -717,6 +720,7 @@ export function GallerySectionView() {
           <img
             src={spotlight.src}
             alt={spotlight.album}
+            draggable={false}
             className="max-h-[380px] w-full rounded bg-chassis object-contain"
           />
         </div>
@@ -735,6 +739,7 @@ export function GallerySectionView() {
                 src={photo.src}
                 alt={photo.album}
                 loading="lazy"
+                draggable={false}
                 className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -786,6 +791,7 @@ export function LocationSectionView() {
           <img
             src={activeVenueSrc}
             alt="DSCE Event Venue Preview"
+            draggable={false}
             className="max-h-[420px] w-full rounded object-contain"
           />
         </div>
@@ -802,6 +808,7 @@ export function LocationSectionView() {
             <img
               src={src}
               alt={`DSCE Event Venue ${i + 1}`}
+              draggable={false}
               className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </button>

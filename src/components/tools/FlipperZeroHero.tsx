@@ -101,6 +101,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                   <img
                     src={assetUrl('/assets/club/aegis-emblem-lcd.svg')}
                     alt="AEGIS Emblem"
+                    draggable={false}
                     className="h-14 w-14 object-contain sm:h-20 sm:w-20"
                   />
                   <div className="mt-1 text-center font-mono text-[7.5px] font-bold leading-tight tracking-wider uppercase sm:text-[8px]">

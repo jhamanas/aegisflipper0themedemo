@@ -15,6 +15,7 @@ export function AegisBrandBadge({ compact = false }: AegisBrandBadgeProps) {
         <img
           src={assetUrl('/assets/club/aegis-emblem.svg')}
           alt="AEGIS Cyber Security Club Emblem"
+          draggable={false}
           className="h-full w-full object-contain"
         />
       </div>
