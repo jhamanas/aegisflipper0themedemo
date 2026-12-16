@@ -99,9 +99,9 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                 {/* Left AEGIS Shield Emblem */}
                 <div className="col-span-3 flex flex-col items-center justify-center border-r border-lcd-ink/25 pr-1.5 sm:col-span-4 sm:pr-2">
                   <img
-                    src={assetUrl('/assets/club/aegis-emblem.svg')}
+                    src={assetUrl('/assets/club/aegis-emblem-lcd.svg')}
                     alt="AEGIS Emblem"
-                    className="h-14 w-14 object-contain drop-shadow-[0_1px_0_rgba(18,11,3,0.45)] sm:h-20 sm:w-20"
+                    className="h-14 w-14 object-contain sm:h-20 sm:w-20"
                   />
                   <div className="mt-1 text-center font-mono text-[7.5px] font-bold leading-tight tracking-wider uppercase sm:text-[8px]">
                     {activeModule.toolCode.split(' // ')[0]}
