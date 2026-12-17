@@ -393,7 +393,7 @@ export function EventsSectionView() {
 
   return (
     <div className="space-y-5">
-      {AEGIS_EVENTS.map((evt) => {
+      {AEGIS_EVENTS.filter((evt) => !evt.title.toLowerCase().includes('glitchcraft')).map((evt) => {
         const isSaved = rsvpedIds.includes(evt.id);
 
         return (
@@ -447,6 +447,14 @@ export function EventsSectionView() {
                   </span>
 
                   <div className="flex items-center gap-2">
+                    {evt.title.toUpperCase().includes('SANDBOX') && (
+                      <Link
+                        to="/node/events/hackathon/sandbox"
+                        className="inline-flex items-center gap-1 rounded-md border border-signal/50 bg-chassis px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-ink uppercase hover:border-signal hover:text-signal"
+                      >
+                        Hackathon details <ArrowUpRight className="h-3 w-3 text-signal" />
+                      </Link>
+                    )}
                     {evt.ctaLink && (
                       <a
                         href={evt.ctaLink}

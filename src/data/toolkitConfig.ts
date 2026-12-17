@@ -227,7 +227,7 @@ export const TOOL_MODULES: ToolModuleConfig[] = [
       '₹65,000+ prize pool, 48+ projects, 240+ participants & winning builds.',
     sectionKind: 'sandbox',
     deviceType: 'rubber-ducky',
-    destinationUrl: '/node/sandbox',
+    destinationUrl: '/node/events/hackathon/sandbox',
     telemetryBadge: '₹65K+ · 240+ HACKERS',
     group: 'operations',
     specs: {
@@ -258,7 +258,7 @@ export const TOOL_MODULES: ToolModuleConfig[] = [
       'Decode the glitch: Decipher Blitz, Escape Enigma, Lens & Lore, Auctions & Esports.',
     sectionKind: 'glitchcraft',
     deviceType: 'chameleon-glitcher',
-    destinationUrl: '/node/glitchcraft',
+    destinationUrl: '/node/ctf/glitchcraft',
     telemetryBadge: '7 MISSIONS · ₹10K+',
     group: 'operations',
     specs: {
@@ -519,6 +519,11 @@ export const TOOL_MODULES: ToolModuleConfig[] = [
 ];
 
 export const ALL_MODULES: ToolModuleConfig[] = [CORE_FLIPPER_MODULE, ...TOOL_MODULES];
+
+/** Primary navigation entries; event details live under their parent pages. */
+export const MAIN_MENU_MODULES = ALL_MODULES.filter(
+  (module) => module.slug !== 'sandbox' && module.slug !== 'glitchcraft',
+);
 
 export function getModuleBySlug(slug: string | undefined): ToolModuleConfig | undefined {
   if (!slug) return undefined;

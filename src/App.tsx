@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AegisShellChrome } from './components/AegisShellChrome';
 import { CyberTerminalModal } from './components/CyberTerminalModal';
 import { HomeWorkbench } from './components/HomeWorkbench';
@@ -79,7 +79,11 @@ function AppShell() {
       />
 
       <Routes>
-        <Route path="/" element={<HomeWorkbench onOpenTerminal={() => setTerminalOpen(true)} />} />
+        <Route path="/" element={<HomeWorkbench />} />
+        <Route path="/node/events/hackathon/:slug" element={<ToolDestinationPage />} />
+        <Route path="/node/ctf/:slug" element={<ToolDestinationPage />} />
+        <Route path="/node/sandbox" element={<Navigate to="/node/events/hackathon/sandbox" replace />} />
+        <Route path="/node/glitchcraft" element={<Navigate to="/node/ctf/glitchcraft" replace />} />
         <Route path="/node/:slug" element={<ToolDestinationPage />} />
         <Route path="*" element={<ToolDestinationPage />} />
       </Routes>

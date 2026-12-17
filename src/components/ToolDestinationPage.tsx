@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Cpu, Radio, ShieldAlert } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ALL_MODULES, getModuleBySlug } from '../data/toolkitConfig';
+import { MAIN_MENU_MODULES, getModuleBySlug } from '../data/toolkitConfig';
 import {
   AboutClubView,
   AchievementsSectionView,
@@ -48,9 +48,15 @@ export function ToolDestinationPage() {
     );
   }
 
-  const currentIdx = ALL_MODULES.findIndex((m) => m.slug === currentModule.slug);
-  const prevModule = ALL_MODULES[(currentIdx - 1 + ALL_MODULES.length) % ALL_MODULES.length];
-  const nextModule = ALL_MODULES[(currentIdx + 1) % ALL_MODULES.length];
+  const parentModule = currentModule.slug === 'sandbox'
+    ? getModuleBySlug('events')
+    : currentModule.slug === 'glitchcraft'
+      ? getModuleBySlug('ctf-challenges')
+      : undefined;
+  const navigationModule = parentModule ?? currentModule;
+  const currentIdx = MAIN_MENU_MODULES.findIndex((m) => m.slug === navigationModule.slug);
+  const prevModule = MAIN_MENU_MODULES[(currentIdx - 1 + MAIN_MENU_MODULES.length) % MAIN_MENU_MODULES.length];
+  const nextModule = MAIN_MENU_MODULES[(currentIdx + 1) % MAIN_MENU_MODULES.length];
 
   const renderSectionContent = () => {
     switch (currentModule.sectionKind) {
@@ -107,6 +113,20 @@ export function ToolDestinationPage() {
                 ))}
               </div>
             )}
+
+            {currentModule.slug === 'ctf-challenges' && (
+              <Link
+                to="/node/ctf/glitchcraft"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-signal/35 bg-panel p-4 transition-colors hover:border-signal"
+              >
+                <span>
+                  <span className="block font-mono text-[9px] tracking-[0.16em] text-signal uppercase">CTF branch // GlitchCraft</span>
+                  <span className="mt-1 block font-display text-base font-bold text-ink">Explore GlitchCraft missions</span>
+                  <span className="mt-1 block font-sans text-xs text-ink-muted">Festival challenges, puzzle rounds, and event archive.</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-signal transition-transform group-hover:translate-x-1" />
+              </Link>
+            )}
           </div>
         );
     }
@@ -124,11 +144,11 @@ export function ToolDestinationPage() {
         {/* Top Breadcrumb Navigation */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
-            to="/"
+            to={parentModule?.destinationUrl ?? '/'}
             className="hw-keycap inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 font-mono text-[11px] tracking-[0.14em] text-[var(--text)] uppercase transition-colors hover:border-[var(--primary)]"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-signal" />
-            <span>Back to Workbench</span>
+            <span>{parentModule ? `Back to ${parentModule.title}` : 'Back to Workbench'}</span>
           </Link>
 
           <div className="font-mono text-[11px] tracking-[0.14em] opacity-75 uppercase">
@@ -192,6 +212,7 @@ export function ToolDestinationPage() {
         {renderSectionContent()}
 
         {/* Bottom Prev / Next Hardware Module Stepper */}
+        {!parentModule && (
         <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[var(--line)] pt-6 sm:grid-cols-2">
           <Link
             to={prevModule.destinationUrl}
@@ -229,6 +250,7 @@ export function ToolDestinationPage() {
             </div>
           </Link>
         </div>
+        )}
       </div>
     </motion.main>
   );

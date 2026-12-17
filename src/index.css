@@ -909,3 +909,86 @@ a[href] svg {
     animation: none !important;
   }
 }
+
+/* Compact, non-scrolling home screen with a Flipper Zero palette. */
+.aegis-home {
+  box-sizing: border-box;
+  height: 100svh;
+  overflow: hidden;
+  padding-top: 34px;
+}
+
+.aegis-home .aegis-hero {
+  --pad: clamp(12px, 1.45vw, 28px);
+  height: 100%;
+  min-height: 0;
+  margin-top: 0;
+  background: #17191d;
+}
+
+.aegis-home .aegis-tile {
+  background: #282b30;
+}
+
+.aegis-home .aegis-tile:nth-child(n + 16) {
+  background: linear-gradient(180deg, #282b30, #33302a);
+}
+
+.aegis-home .aegis-tile:nth-child(n + 21) {
+  background: linear-gradient(180deg, #33302a, #45321f);
+}
+
+.aegis-home .aegis-tile:first-child,
+.aegis-home .aegis-tile:hover {
+  background: #ff8c1a;
+}
+
+.aegis-home .aegis-hero-glow {
+  background: radial-gradient(closest-side, #ff8c1a, transparent);
+  opacity: 0.24;
+  mix-blend-mode: screen;
+}
+
+.aegis-home .aegis-hero-wordmark {
+  color: #ff8c1a;
+  text-shadow: 0 0 0.08em rgba(255, 140, 26, 0.6);
+  opacity: 0.13;
+}
+
+.aegis-home .aegis-hero-corner {
+  color: #f5f1e9;
+}
+
+.aegis-home .aegis-hero-explore {
+  background: #ff8c1a;
+  color: #17120c;
+}
+
+.aegis-home .aegis-hero-explore:hover {
+  background: #fffdf6;
+}
+
+.aegis-home .aegis-hero-hello,
+.aegis-home .aegis-hero-barcode {
+  background: transparent;
+  border-radius: 0;
+}
+
+@media (max-width: 650px) {
+  .aegis-home .aegis-hero {
+    --pad: 9px;
+    height: 100%;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .aegis-home .aegis-hero-hello {
+    background: transparent;
+    border-radius: 0;
+  }
+
+  .aegis-home .aegis-hero-barcode {
+    background: transparent;
+    border-radius: 0;
+  }
+}

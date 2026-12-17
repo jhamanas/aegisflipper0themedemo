@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AEGIS_ABOUT, AEGIS_CONTACT, AEGIS_EVENTS, AEGIS_MEMBERS } from '../data/aegisClubData';
 import type { HardwareThemeId } from '../data/themes';
-import { ALL_MODULES } from '../data/toolkitConfig';
+import { MAIN_MENU_MODULES } from '../data/toolkitConfig';
 
 interface CyberTerminalModalProps {
   isOpen: boolean;
@@ -19,7 +19,7 @@ interface LogLine {
 
 const INITIAL_LOGS: LogLine[] = [
   { id: 1, kind: 'accent', text: 'AEGIS-ZERO INTERACTIVE SHELL v2.6 // DSCE CSE (CYBER SECURITY)' },
-  { id: 2, kind: 'output', text: 'Type "help" for commands, "ls" for hardware modules, or "open sandbox".' },
+  { id: 2, kind: 'output', text: 'Type "help" for commands, "ls" for pages, or "open events".' },
 ];
 
 export function CyberTerminalModal({
@@ -66,8 +66,8 @@ export function CyberTerminalModal({
     if (cmd === 'help') {
       pushLines([
         { kind: 'accent', text: 'AVAILABLE COMMANDS:' },
-        { kind: 'output', text: '  ls                     List all 13 cybersecurity hardware modules' },
-        { kind: 'output', text: '  open <slug|keyword>    Launch module (e.g. open sandbox, open members)' },
+        { kind: 'output', text: `  ls                     List all ${MAIN_MENU_MODULES.length} main pages` },
+        { kind: 'output', text: '  open <slug|keyword>    Launch a main page (e.g. open events, open members)' },
         { kind: 'output', text: '  whoami                 Display AEGIS club overview & location' },
         { kind: 'output', text: '  stats                  Print live roster, events & achievement metrics' },
         { kind: 'output', text: '  events                 List flagship AEGIS hackathons & CTFs' },
@@ -81,7 +81,7 @@ export function CyberTerminalModal({
     if (cmd === 'ls') {
       pushLines([
         { kind: 'accent', text: 'MOUNTED HARDWARE MODULES (/node/*):' },
-        ...ALL_MODULES.map((m) => ({
+        ...MAIN_MENU_MODULES.map((m) => ({
           kind: 'output' as const,
           text: `  ${m.slug.padEnd(16)} [${m.toolName.padEnd(20)}] -> ${m.title}`,
         })),
@@ -146,10 +146,10 @@ export function CyberTerminalModal({
 
     if (cmd === 'open' || cmd === 'cd') {
       if (!arg) {
-        pushLines([{ kind: 'error', text: 'Specify a module slug, e.g. "open sandbox" or "ls".' }]);
+        pushLines([{ kind: 'error', text: 'Specify a main page slug, e.g. "open events" or "ls".' }]);
         return;
       }
-      const match = ALL_MODULES.find(
+      const match = MAIN_MENU_MODULES.find(
         (m) =>
           m.slug.toLowerCase() === arg ||
           m.slug.toLowerCase().includes(arg) ||
@@ -243,7 +243,7 @@ export function CyberTerminalModal({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="help | ls | open sandbox"
+            placeholder="help | ls | open events"
             className="w-full bg-transparent text-ink placeholder:text-ink-muted/45 focus:outline-none"
           />
         </form>

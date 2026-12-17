@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CornerDownLeft, Radio, Shield, Zap } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ALL_MODULES, type ToolModuleConfig } from '../../data/toolkitConfig';
+import { MAIN_MENU_MODULES, type ToolModuleConfig } from '../../data/toolkitConfig';
 import { assetUrl } from '../../utils/assetUrl';
 
 const RADIO_MODES = [
@@ -25,15 +25,15 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [modeIndex, setModeIndex] = useState(0);
 
-  const activeModule = ALL_MODULES[selectedIndex];
+  const activeModule = MAIN_MENU_MODULES[selectedIndex];
   const activeMode = RADIO_MODES[modeIndex];
 
   const moveUp = () => {
-    setSelectedIndex((prev) => (prev - 1 + ALL_MODULES.length) % ALL_MODULES.length);
+    setSelectedIndex((prev) => (prev - 1 + MAIN_MENU_MODULES.length) % MAIN_MENU_MODULES.length);
   };
 
   const moveDown = () => {
-    setSelectedIndex((prev) => (prev + 1) % ALL_MODULES.length);
+    setSelectedIndex((prev) => (prev + 1) % MAIN_MENU_MODULES.length);
   };
 
   const prevMode = () => {
@@ -53,30 +53,30 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
 
   // Windowed 4-item slice around selectedIndex for the authentic 128x64 Flipper menu look
   const visibleSlice = [0, 1, 2, 3].map((offset) => {
-    const idx = (selectedIndex + offset) % ALL_MODULES.length;
-    return { mod: ALL_MODULES[idx], idx, isFocused: offset === 0 };
+    const idx = (selectedIndex + offset) % MAIN_MENU_MODULES.length;
+    return { mod: MAIN_MENU_MODULES[idx], idx, isFocused: offset === 0 };
   });
 
   return (
     <div className="relative mx-auto w-full max-w-[660px] select-none">
       {/* Outer Rugged Flipper Chassis */}
-      <div className="relative rounded-[30px] border-2 border-signal/75 bg-gradient-to-b from-[#232833] via-[#171B22] to-[#11141A] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.85),0_0_40px_color-mix(in_srgb,var(--hw-signal)_20%,transparent)] sm:rounded-[38px] sm:p-6">
+      <div className="relative rounded-[30px] border-2 border-[#fffdf6] bg-gradient-to-b from-[#fffdf6] via-[#ece8df] to-[#d9d4ca] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.6),0_0_40px_rgba(255,140,26,0.2)] sm:rounded-[38px] sm:p-6">
         {/* Top Hardware Bumper Details */}
         <div className="mb-3 flex items-center justify-between px-2">
           <div className="flex items-center gap-2">
-            <span className="inline-block h-2.5 w-2.5 rounded-full bg-signal shadow-[0_0_10px_var(--hw-signal)]" />
-            <span className="font-mono text-[10px] tracking-[0.22em] text-ink-muted uppercase">
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ff8c1a] shadow-[0_0_10px_rgba(255,140,26,0.7)]" />
+            <span className="font-mono text-[10px] tracking-[0.22em] text-[#34312c] uppercase">
               AEGIS-ZERO // FW v2.6
             </span>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-signal">
+          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#a84b00]">
             <Radio className="h-3.5 w-3.5" />
             <span>{activeMode.label}</span>
           </div>
         </div>
 
         {/* Main Device Faceplate: LCD Left + Tactile D-Pad Right */}
-        <div className="grid grid-cols-1 items-center gap-5 rounded-[24px] border border-white/10 bg-[#0D1015] p-4 sm:grid-cols-12 sm:p-5">
+        <div className="grid grid-cols-1 items-center gap-5 rounded-[24px] border border-[#c7c0b5] bg-[#f4f1e9] p-4 sm:grid-cols-12 sm:p-5">
           {/* Backlit Monochrome LCD Display */}
           <div className="sm:col-span-7">
             <div className="relative overflow-hidden rounded-xl border-4 border-[#06080B] bg-lcd-bg p-3 text-lcd-ink shadow-[inset_0_2px_12px_rgba(0,0,0,0.45),0_0_25px_color-mix(in_srgb,var(--hw-lcd-bg)_32%,transparent)]">
@@ -156,7 +156,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                 type="button"
                 onClick={moveUp}
                 aria-label="Previous tool module"
-                className="hw-keycap absolute top-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#232A36] text-ink transition-colors hover:bg-signal hover:text-chassis"
+                className="hw-keycap absolute top-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#30343a] text-white transition-colors hover:bg-[#ff8c1a] hover:text-[#17120c]"
               >
                 <ChevronUp className="h-4 w-4" />
               </button>
@@ -164,7 +164,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                 type="button"
                 onClick={moveDown}
                 aria-label="Next tool module"
-                className="hw-keycap absolute bottom-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#232A36] text-ink transition-colors hover:bg-signal hover:text-chassis"
+                className="hw-keycap absolute bottom-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#30343a] text-white transition-colors hover:bg-[#ff8c1a] hover:text-[#17120c]"
               >
                 <ChevronDown className="h-4 w-4" />
               </button>
@@ -172,7 +172,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                 type="button"
                 onClick={prevMode}
                 aria-label="Previous radio mode"
-                className="hw-keycap absolute left-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#232A36] text-ink transition-colors hover:bg-signal hover:text-chassis"
+                className="hw-keycap absolute left-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#30343a] text-white transition-colors hover:bg-[#ff8c1a] hover:text-[#17120c]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -180,7 +180,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                 type="button"
                 onClick={nextMode}
                 aria-label="Next radio mode"
-                className="hw-keycap absolute right-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#232A36] text-ink transition-colors hover:bg-signal hover:text-chassis"
+                className="hw-keycap absolute right-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg bg-[#30343a] text-white transition-colors hover:bg-[#ff8c1a] hover:text-[#17120c]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -190,7 +190,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
                 type="button"
                 onClick={launchActive}
                 aria-label={`Open ${activeModule.title}`}
-                className="hw-keycap flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-white/20 bg-signal font-mono text-[11px] font-bold tracking-wider text-chassis transition-transform hover:scale-105"
+                className="hw-keycap flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-white/20 bg-[#ff8c1a] font-mono text-[11px] font-bold tracking-wider text-[#17120c] transition-transform hover:scale-105"
               >
                 OK
               </button>
@@ -201,7 +201,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
               <button
                 type="button"
                 onClick={launchActive}
-                className="hw-keycap inline-flex min-w-[126px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-signal bg-signal/15 px-3 py-2 font-mono text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-signal uppercase transition-colors hover:bg-signal hover:text-chassis"
+                className="hw-keycap inline-flex min-w-[126px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#a84b00] bg-[#ff8c1a]/15 px-3 py-2 font-mono text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-[#713300] uppercase transition-colors hover:bg-[#ff8c1a] hover:text-[#17120c]"
               >
                 <Zap className="h-3.5 w-3.5 shrink-0" />
                 <span>Open Module</span>
@@ -209,7 +209,7 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
               <button
                 type="button"
                 onClick={() => setSelectedIndex(0)}
-                className="hw-keycap inline-flex min-w-[126px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#1B212B] px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] whitespace-nowrap text-ink-muted uppercase hover:border-signal/60 hover:text-ink"
+                className="hw-keycap inline-flex min-w-[126px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#c7c0b5] bg-[#dedad1] px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] whitespace-nowrap text-[#34312c] uppercase hover:border-[#a84b00] hover:text-[#17120c]"
               >
                 <CornerDownLeft className="h-3 w-3 shrink-0" />
                 <span>Home Menu</span>
@@ -219,13 +219,13 @@ export function FlipperZeroHero({ onSelectModule }: FlipperZeroHeroProps) {
         </div>
 
         {/* Bottom Hardware Pinout / GPIO Strip */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 font-mono text-[9px] tracking-[0.18em] text-ink-muted uppercase">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 font-mono text-[9px] tracking-[0.18em] text-[#aaa69e] uppercase">
           <div className="flex items-center gap-1.5">
             {Array.from({ length: 8 }).map((_, i) => (
               <span
                 key={i}
                 className={`inline-block h-2 w-2 rounded-full border ${
-                  i < 3 ? 'border-signal bg-signal/60' : 'border-white/25 bg-[#090B0E]'
+                  i < 3 ? 'border-[#ff8c1a] bg-[#ff8c1a]/70' : 'border-white/25 bg-[#090B0E]'
                 }`}
               />
             ))}

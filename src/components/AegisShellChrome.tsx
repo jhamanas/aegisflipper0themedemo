@@ -2,7 +2,7 @@ import { ArrowUpRight, LayoutGrid, Palette, Terminal, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HARDWARE_THEMES, type HardwareThemeId } from '../data/themes';
-import { ALL_MODULES } from '../data/toolkitConfig';
+import { MAIN_MENU_MODULES } from '../data/toolkitConfig';
 import { assetUrl } from '../utils/assetUrl';
 
 interface AegisShellChromeProps {
@@ -15,7 +15,7 @@ const TOP_ROUTES = [
   { label: 'AEGIS.page', path: '/' },
   { label: 'Core.node', path: '/node/core-processor' },
   { label: 'Events.node', path: '/node/events' },
-  { label: 'Sandbox.node', path: '/node/sandbox' },
+  { label: 'CTF.node', path: '/node/ctf-challenges' },
   { label: 'Members.node', path: '/node/members' },
   { label: 'Gallery.node', path: '/node/gallery' },
 ];
@@ -23,7 +23,7 @@ const TOP_ROUTES = [
 const DOCK_MAIN_LINKS = [
   { label: 'About', path: '/node/core-processor' },
   { label: 'Events', path: '/node/events' },
-  { label: 'Projects', path: '/node/sandbox' },
+  { label: 'CTFs', path: '/node/ctf-challenges' },
   { label: 'Team', path: '/node/members' },
   { label: 'Gallery', path: '/node/gallery' },
 ];
@@ -153,7 +153,7 @@ export function AegisShellChrome({
             ) : (
               <div>
                 <div className="mb-3 font-mono text-[11px] tracking-[0.14em] text-[var(--primary)] uppercase">
-                  Multipage Directory ({ALL_MODULES.length + 1})
+                  Multipage Directory ({MAIN_MENU_MODULES.length + 1})
                 </div>
                 <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   <Link
@@ -168,7 +168,7 @@ export function AegisShellChrome({
                     <span>Home Workbench</span>
                     <span className="font-mono text-[10px] opacity-70">/</span>
                   </Link>
-                  {ALL_MODULES.map((mod) => {
+                  {MAIN_MENU_MODULES.map((mod) => {
                     const isCurrent = location.pathname === mod.destinationUrl;
                     return (
                       <Link

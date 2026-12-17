@@ -2,7 +2,7 @@ import { ChevronDown, Cpu, Palette, Terminal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HARDWARE_THEMES, type HardwareThemeId } from '../data/themes';
-import { ALL_MODULES } from '../data/toolkitConfig';
+import { MAIN_MENU_MODULES } from '../data/toolkitConfig';
 import { AegisBrandBadge } from './AegisBrandBadge';
 
 interface WorkbenchHeaderProps {
@@ -56,7 +56,7 @@ export function WorkbenchHeader({
               className="hw-keycap inline-flex cursor-pointer items-center gap-1 rounded-md border border-white/15 bg-panel px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] text-ink uppercase transition-colors hover:border-signal/70 sm:gap-1.5 sm:px-2.5 sm:tracking-[0.14em]"
             >
               <Cpu className="h-3.5 w-3.5 text-signal" />
-              <span className="hidden sm:inline">Modules (13)</span>
+              <span className="hidden sm:inline">Modules ({MAIN_MENU_MODULES.length})</span>
               <span className="sm:hidden">Tools</span>
               <ChevronDown className="h-3 w-3 text-ink-muted" />
             </button>
@@ -66,7 +66,7 @@ export function WorkbenchHeader({
                 <div className="border-b border-white/10 px-2.5 py-1.5 font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
                   Select Hardware Module
                 </div>
-                {ALL_MODULES.map((mod) => {
+                {MAIN_MENU_MODULES.map((mod) => {
                   const isActive = location.pathname === mod.destinationUrl;
                   return (
                     <button
