@@ -23,7 +23,7 @@ export function HomeWorkbench() {
 
         <div className="aegis-hero-corner aegis-hero-hello">
           <div>HELLO,<br />WE ARE<br />AEGIS.</div>
-          <span className="mt-2 block text-[10px] opacity-80 sm:text-[11px]">DSCE · Bengaluru</span>
+          <span className="mt-2 block text-[11px] opacity-85 sm:text-xs">DSCE · Bengaluru</span>
         </div>
 
         <div className="aegis-hero-corner aegis-hero-planet" aria-hidden="true">

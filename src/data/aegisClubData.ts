@@ -25,9 +25,12 @@ export interface AegisEvent {
   duration: string;
   mode: string;
   date: string;
+  status: 'upcoming' | 'completed';
   location: string;
   eligibility: string;
   thumbnail: string;
+  fallbackThumbnail?: string;
+  fallbackLightBg?: boolean;
   description: string;
   missionId: string;
   focusAreas: string[];
@@ -524,10 +527,13 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     duration: '12 hours',
     mode: 'IN-PERSON',
     date: '5th & 6th March, 2026',
+    status: 'completed',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
-    eligibility: 'Students from all over the world',
+    eligibility: 'Open to students worldwide · Completed Archive',
     thumbnail: 'https://res.cloudinary.com/dbe8rhiyq/image/upload/v1771049745/Gc26_vcl7db.jpg',
-    description: 'Glitchcraft — Decode the glitch. Defend the future. Featuring Decipher Blitz, Valorant Battle, BGMI Last Squad Standing, Escape the Enigma, Lens & Lore, Pitch Pe Paisa, and Popcorn Panic.',
+    fallbackThumbnail: assetUrl('/assets/club/events/glitchcraft.png'),
+    description:
+      'Glitchcraft — Decode the glitch. Defend the future. Featured Decipher Blitz, Valorant Battle, BGMI Last Squad Standing, Escape the Enigma, Lens & Lore, Pitch Pe Paisa, and Popcorn Panic.',
     missionId: 'GLITCHCRAFT-002',
     focusAreas: ['Cryptography', 'Pattern Analysis', 'Logic Puzzles', 'Reverse Thinking'],
   },
@@ -538,10 +544,14 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     duration: '24 hours',
     mode: 'IN-PERSON',
     date: '7th & 8th March, 2026',
+    status: 'completed',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
-    eligibility: 'Students from all over the world',
+    eligibility: 'International 24hr Hackathon · Completed Archive',
     thumbnail: 'https://res.cloudinary.com/dbe8rhiyq/image/upload/v1771050995/Sandboxv2.0_f9wigw.jpg',
-    description: 'The ultimate 24-hour international cybersecurity hackathon returns! Join brilliant minds from around the globe to build innovative solutions and compete for prizes.',
+    fallbackThumbnail: assetUrl('/assets/club/events/sandbox.png'),
+    fallbackLightBg: true,
+    description:
+      'The second edition of AEGIS’s 24-hour international cybersecurity hackathon at DSCE. Student teams built working defense and offensive tooling prototypes and pitched live to judges.',
     missionId: 'RECURZIVE-V3',
     ctaLink: 'https://aegis-sandbox-v.devfolio.co/overview',
     focusAreas: ['Web Security', 'Networking', 'System Hardening', 'Hackathon'],
@@ -553,10 +563,13 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     duration: '24 hours',
     mode: 'IN-PERSON',
     date: '1st March, 2025',
+    status: 'completed',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
     eligibility: '48+ Projects · 240+ Participants · ₹65,000+ Prize Pool',
-    thumbnail: assetUrl('/assets/club/events/sandbox.png'),
-    description: '24-hour cybersecurity hackathon bringing students across the country together. Winning projects included MalBox (DedSec), Binary Betrayal (GrenckDevs), and Sentinel (RecycleWin).',
+    thumbnail: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334592/13/part_2/img_5045.webp',
+    fallbackThumbnail: assetUrl('/assets/club/events/event-1.png'),
+    description:
+      'Inaugural 24-hour cybersecurity hackathon bringing student builders together at DSCE. Winning projects included MalBox (DedSec), Binary Betrayal (GrenckDevs), and Sentinel (RecycleWin).',
     missionId: 'RECURZIVE-V2',
     ctaLink: 'https://aegis-sandbox.devfolio.co/overview',
     focusAreas: ['Web Security', 'Networking', 'System Hardening', '48+ Projects'],
@@ -568,10 +581,13 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     duration: '12 hours',
     mode: 'IN-PERSON',
     date: '27th February, 2025',
+    status: 'completed',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
     eligibility: '50+ Teams · 6 Events · ₹10,000+ Prize Pool',
     thumbnail: assetUrl('/assets/club/events/glitchcraft.png'),
-    description: 'A dynamic multi-disciplinary festival bridging academic excellence, CTFs, gaming, and creative arts.',
+    fallbackThumbnail: assetUrl('/assets/club/events/event-3.jpg'),
+    description:
+      'A dynamic multi-disciplinary festival bridging academic excellence, CTFs, gaming, and creative arts.',
     missionId: 'GLITCHCRAFT-001',
     focusAreas: ['Decipher Blitz', 'Escape the Enigma', 'Hack-A-Note', 'Reelity Show'],
   },
@@ -582,10 +598,14 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     duration: '6 hours',
     mode: 'IN-PERSON',
     date: '18th September, 2024',
+    status: 'completed',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
     eligibility: '2nd and 3rd year engineering students',
-    thumbnail: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769350431/internal/part_1/7687d504-2a05-4545-ad4b-6445536680f7.webp',
-    description: 'Internal CTF challenging students across cryptography, web exploitation, forensics, and reverse engineering.',
+    thumbnail:
+      'https://res.cloudinary.com/dyiohvauq/image/upload/v1769350431/internal/part_1/7687d504-2a05-4545-ad4b-6445536680f7.webp',
+    fallbackThumbnail: assetUrl('/assets/club/events/event-3.jpg'),
+    description:
+      'Internal CTF challenging students across cryptography, web exploitation, forensics, and reverse engineering.',
     missionId: 'AEGIS-CTF-2024',
     focusAreas: ['Cryptography', 'Web Exploitation', 'Forensics', 'Reverse Engineering'],
   },
@@ -596,10 +616,13 @@ export const AEGIS_EVENTS: AegisEvent[] = [
     duration: '8 hours',
     mode: 'IN-PERSON',
     date: '10th July, 2024',
+    status: 'completed',
     location: 'Dayananda Sagar College of Engineering, Bangalore',
     eligibility: 'Open to all students',
     thumbnail: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769352096/aegis/events/decipher.jpg',
-    description: 'Hosted by the Department of CSE (Cyber Security) — Capture The Flag challenges testing wits, ciphers, and rapid problem solving.',
+    fallbackThumbnail: assetUrl('/assets/club/events/event-1.png'),
+    description:
+      'Hosted by the Department of CSE (Cyber Security) — Capture The Flag challenges testing wits, ciphers, and rapid problem solving.',
     missionId: 'DECIPHER-CTF-2024',
     focusAreas: ['CTF Challenges', 'Brain Teasers', 'Problem Solving', 'Cyber Security'],
   },

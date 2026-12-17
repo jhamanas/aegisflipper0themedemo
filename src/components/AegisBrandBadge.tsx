@@ -30,7 +30,7 @@ export function AegisBrandBadge({ compact = false }: AegisBrandBadgeProps) {
           AEGIS <span className="text-signal">//</span> TOOLKIT
         </div>
         {!compact && (
-          <div className="font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+          <div className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
             CSE (Cyber Security) · DSCE Bengaluru
           </div>
         )}

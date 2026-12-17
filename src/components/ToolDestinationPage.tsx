@@ -90,7 +90,7 @@ export function ToolDestinationPage() {
                   key={sec.heading}
                   className="rounded-xl border border-white/12 border-l-4 border-l-signal bg-panel p-5"
                 >
-                  <span className="inline-block rounded border border-signal/40 bg-chassis px-2 py-0.5 font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
+                  <span className="inline-block rounded border border-signal/40 bg-chassis px-2.5 py-0.5 font-mono text-[11px] tracking-[0.14em] text-signal uppercase">
                     {sec.metric}
                   </span>
                   <h2 className="mt-2.5 font-display text-lg font-bold text-ink">
@@ -105,7 +105,7 @@ export function ToolDestinationPage() {
 
             {currentModule.pageContent.archiveNotes.length > 0 && (
               <div className="rounded-xl border border-signal/30 bg-chassis p-4 font-mono text-xs text-ink-muted">
-                <div className="mb-1 text-[10px] tracking-[0.18em] text-signal uppercase">
+                <div className="mb-1 text-xs tracking-[0.14em] text-signal uppercase">
                   // SYSTEM TELEMETRY NOTES
                 </div>
                 {currentModule.pageContent.archiveNotes.map((note, idx) => (
@@ -120,7 +120,7 @@ export function ToolDestinationPage() {
                 className="group flex items-center justify-between gap-4 rounded-xl border border-signal/35 bg-panel p-4 transition-colors hover:border-signal"
               >
                 <span>
-                  <span className="block font-mono text-[9px] tracking-[0.16em] text-signal uppercase">CTF branch // GlitchCraft</span>
+                  <span className="block font-mono text-[11px] tracking-[0.14em] text-signal uppercase">CTF branch // GlitchCraft</span>
                   <span className="mt-1 block font-display text-base font-bold text-ink">Explore GlitchCraft missions</span>
                   <span className="mt-1 block font-sans text-xs text-ink-muted">Festival challenges, puzzle rounds, and event archive.</span>
                 </span>
@@ -163,7 +163,7 @@ export function ToolDestinationPage() {
               {/* Left Device Schematic */}
               <div className="flex flex-col items-center justify-center rounded-[18px] bg-[var(--ink)] p-5 text-[var(--primary)] sm:col-span-4">
                 <HardwareDeviceArtwork type={currentModule.deviceType} className="h-28 w-full" />
-                <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] uppercase">
+                <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] uppercase">
                   <Radio className="h-3 w-3 animate-pulse" />
                   <span>{currentModule.toolName}</span>
                 </div>
@@ -171,12 +171,12 @@ export function ToolDestinationPage() {
 
               {/* Right Module Intel */}
               <div className="text-[var(--ink)] sm:col-span-8">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase">
                   <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
                     <Cpu className="h-3.5 w-3.5 shrink-0" />
                     <span>{currentModule.category}</span>
                   </span>
-                  <span className="rounded-full bg-[var(--ink)] px-2.5 py-0.5 text-[10px] font-bold whitespace-nowrap text-[var(--primary)]">
+                  <span className="rounded-full bg-[var(--ink)] px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap text-[var(--primary)]">
                     {currentModule.specs.status}
                   </span>
                 </div>
@@ -221,7 +221,7 @@ export function ToolDestinationPage() {
             <div className="flex min-w-0 items-center gap-3">
               <ArrowLeft className="h-4 w-4 shrink-0 text-signal transition-transform group-hover:-translate-x-0.5" />
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-1.5 font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">
+                <div className="flex flex-wrap items-center gap-x-1.5 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
                   <span className="whitespace-nowrap">Previous</span>
                   <span className="text-signal whitespace-nowrap">{prevModule.toolName}</span>
                 </div>
@@ -238,7 +238,7 @@ export function ToolDestinationPage() {
           >
             <div className="ml-auto flex min-w-0 items-center gap-3">
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center justify-end gap-x-1.5 font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">
+                <div className="flex flex-wrap items-center justify-end gap-x-1.5 font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
                   <span className="whitespace-nowrap">Next</span>
                   <span className="text-signal whitespace-nowrap">{nextModule.toolName}</span>
                 </div>

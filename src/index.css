@@ -231,8 +231,16 @@ a[href] svg {
   display: flex;
   align-items: center;
   height: 100%;
+  flex: 1;
   min-width: 0;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.aegis-header-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .aegis-header-link,
@@ -241,7 +249,8 @@ a[href] svg {
   align-items: center;
   gap: 8px;
   height: 100%;
-  padding: 0 15px;
+  padding: 0 14px;
+  flex-shrink: 0;
   white-space: nowrap;
   transition: color 0.2s, box-shadow 0.2s;
   color: #92aaa5;
@@ -481,7 +490,7 @@ a[href] svg {
   justify-content: flex-end;
   align-items: flex-end;
   gap: 6px;
-  font: 11px var(--mono);
+  font: 12px var(--mono);
   pointer-events: none;
 }
 
@@ -670,10 +679,10 @@ a[href] svg {
 }
 
 .aegis-project-chip {
-  font: 11px var(--mono);
+  font: 12px var(--mono);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 5px 9px;
+  padding: 6px 10px;
 }
 
 /* Awards list */
@@ -766,9 +775,6 @@ a[href] svg {
   .aegis-dock-mainlinks {
     display: none;
   }
-  .aegis-header-link:nth-child(n + 5) {
-    display: none;
-  }
 }
 
 /* Mobile phone responsive */
@@ -779,15 +785,15 @@ a[href] svg {
   }
 
   .aegis-header {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .aegis-header-link {
-    padding: 0 9px;
+    padding: 0 11px;
   }
 
-  .aegis-header-link:nth-child(n + 3) {
-    display: none;
+  .aegis-console-btn {
+    padding: 0 10px;
   }
 
   .aegis-dock {
@@ -808,27 +814,28 @@ a[href] svg {
 
   .aegis-hero {
     --pad: 9px;
-    min-height: 680px;
+    min-height: 0;
     height: auto;
-    padding-bottom: 78px;
+    grid-template-rows: auto auto auto auto auto;
+    padding: 6px 6px 88px;
   }
 
   .aegis-hero-wordmark {
     font-size: 15vw;
     inset: 28% 0 auto;
-    opacity: 0.18;
+    opacity: 0.16;
   }
 
   .aegis-hero-centerpiece {
     grid-area: 2 / 1 / 5 / 6;
-    padding: 8px 6px;
+    padding: 6px 2px;
   }
 
   .aegis-hero-hello {
     grid-area: 1 / 1 / 1 / 4;
     background: var(--primary);
     border-radius: 10px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .aegis-hero-planet {
@@ -847,15 +854,18 @@ a[href] svg {
 
   .aegis-hero-explore {
     grid-area: 5 / 1 / 5 / 4;
-    padding: 10px;
-    font-size: 13px;
+    padding: 12px;
+    font-size: 14px;
+    min-height: 54px;
+    z-index: 6;
   }
 
   .aegis-hero-barcode {
     grid-area: 5 / 4 / 5 / 6;
     background: var(--secondary);
     border-radius: 10px;
-    font-size: 9px;
+    font-size: 11px;
+    z-index: 6;
   }
 
   .aegis-barcode-bars {
@@ -910,18 +920,17 @@ a[href] svg {
   }
 }
 
-/* Compact, non-scrolling home screen with a Flipper Zero palette. */
+/* Compact, responsive home screen with a Flipper Zero palette. */
 .aegis-home {
   box-sizing: border-box;
-  height: 100svh;
-  overflow: hidden;
+  min-height: 100svh;
   padding-top: 34px;
 }
 
 .aegis-home .aegis-hero {
   --pad: clamp(12px, 1.45vw, 28px);
-  height: 100%;
-  min-height: 0;
+  min-height: calc(100svh - 34px);
+  height: auto;
   margin-top: 0;
   background: #17191d;
 }
@@ -959,36 +968,77 @@ a[href] svg {
   color: #f5f1e9;
 }
 
+.aegis-home .aegis-hero-hello {
+  color: #17120c;
+  font-weight: 700;
+}
+
 .aegis-home .aegis-hero-explore {
   background: #ff8c1a;
   color: #17120c;
+  font-weight: 700;
 }
 
 .aegis-home .aegis-hero-explore:hover {
   background: #fffdf6;
 }
 
-.aegis-home .aegis-hero-hello,
 .aegis-home .aegis-hero-barcode {
   background: transparent;
   border-radius: 0;
 }
 
 @media (max-width: 650px) {
+  .aegis-home {
+    overflow-x: clip;
+  }
+
   .aegis-home .aegis-hero {
     --pad: 9px;
-    height: 100%;
-    min-height: 0;
-    padding-bottom: 0;
+    height: auto;
+    min-height: calc(100svh - 34px);
+    grid-template-rows: auto 1fr auto;
+    padding: 6px 6px 82px;
+    gap: 6px 1.5px;
   }
 
   .aegis-home .aegis-hero-hello {
-    background: transparent;
-    border-radius: 0;
+    grid-area: 1 / 1 / 1 / 4;
+    background: #282b30;
+    border-radius: 12px;
+    color: #f5f1e9;
+    font-weight: 500;
+    padding: 10px 12px;
+  }
+
+  .aegis-home .aegis-hero-planet {
+    grid-area: 1 / 5;
+  }
+
+  .aegis-home .aegis-hero-centerpiece {
+    grid-area: 2 / 1 / 3 / 6;
+    padding: 2px;
+    align-self: center;
+  }
+
+  .aegis-home .aegis-hero-explore {
+    grid-area: 3 / 1 / 3 / 4;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    align-self: center;
   }
 
   .aegis-home .aegis-hero-barcode {
+    grid-area: 3 / 4 / 3 / 6;
     background: transparent;
     border-radius: 0;
+    min-height: 48px;
+    padding: 6px 10px;
+    align-self: center;
   }
 }

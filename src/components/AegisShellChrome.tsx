@@ -144,7 +144,7 @@ export function AegisShellChrome({
                           style={{ background: theme.primary }}
                         />
                         <span className="min-w-0 flex-1 truncate font-medium">{theme.name}</span>
-                        <span className="font-mono text-[10px] opacity-70">{theme.shortLabel}</span>
+                        <span className="font-mono text-[11px] opacity-75">{theme.shortLabel}</span>
                       </button>
                     );
                   })}
@@ -166,7 +166,7 @@ export function AegisShellChrome({
                     }`}
                   >
                     <span>Home Workbench</span>
-                    <span className="font-mono text-[10px] opacity-70">/</span>
+                    <span className="font-mono text-[11px] opacity-75">/</span>
                   </Link>
                   {MAIN_MENU_MODULES.map((mod) => {
                     const isCurrent = location.pathname === mod.destinationUrl;
@@ -182,7 +182,7 @@ export function AegisShellChrome({
                         }`}
                       >
                         <span className="truncate pr-2">{mod.title}</span>
-                        <span className="shrink-0 font-mono text-[9px] opacity-70">
+                        <span className="shrink-0 font-mono text-[11px] opacity-75">
                           {mod.toolCode.split(' ')[0]}
                         </span>
                       </Link>
@@ -258,7 +258,7 @@ export function AegisShellChrome({
         </button>
 
         <Link
-          to="/node/contact"
+          to="/node/contact?topic=join"
           className="aegis-dock-item aegis-dock-dark shrink-0 font-semibold"
           onClick={closePopup}
         >
