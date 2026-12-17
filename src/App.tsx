@@ -1,10 +1,9 @@
-import { AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AegisShellChrome } from './components/AegisShellChrome';
 import { CyberTerminalModal } from './components/CyberTerminalModal';
 import { HomeWorkbench } from './components/HomeWorkbench';
 import { ToolDestinationPage } from './components/ToolDestinationPage';
-import { WorkbenchHeader } from './components/WorkbenchHeader';
 import {
   applyHardwareTheme,
   getThemeById,
@@ -12,53 +11,16 @@ import {
   type HardwareThemeId,
 } from './data/themes';
 
-function WorkbenchRoutes() {
-  const location = useLocation();
+const ROUTER_BASENAME =
+  import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+function AppShell() {
   const [themeId, setThemeId] = useState<HardwareThemeId>(() => loadSavedThemeId());
   const [terminalOpen, setTerminalOpen] = useState(false);
-
-  const handleSelectTheme = (id: HardwareThemeId) => {
-    setThemeId(id);
-    applyHardwareTheme(getThemeById(id));
-  };
 
   useEffect(() => {
     applyHardwareTheme(getThemeById(themeId));
   }, [themeId]);
-
-  useEffect(() => {
-    const handleSelectStart = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target?.tagName === 'INPUT' ||
-        target?.tagName === 'TEXTAREA' ||
-        target?.tagName === 'SELECT'
-      ) {
-        return;
-      }
-      e.preventDefault();
-    };
-
-    const handleDragStart = (e: DragEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) {
-        e.preventDefault();
-        return;
-      }
-      const anchor = target.closest('a[href]');
-      if (anchor && target.tagName !== 'IMG') {
-        return;
-      }
-      e.preventDefault();
-    };
-
-    document.addEventListener('selectstart', handleSelectStart);
-    document.addEventListener('dragstart', handleDragStart);
-    return () => {
-      document.removeEventListener('selectstart', handleSelectStart);
-      document.removeEventListener('dragstart', handleDragStart);
-    };
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -71,46 +33,61 @@ function WorkbenchRoutes() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setTerminalOpen((prev) => !prev);
-        return;
-      }
-
-      if (!isTyping && e.key === '/') {
+      } else if (e.key === '/' && !isTyping && !terminalOpen) {
         e.preventDefault();
         setTerminalOpen(true);
-      }
-
-      if (e.key === 'Escape' && terminalOpen) {
+      } else if (e.key === 'Escape' && terminalOpen) {
         setTerminalOpen(false);
       }
     };
 
+    const onSelectStart = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const tag = target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) {
+        return;
+      }
+      e.preventDefault();
+    };
+
+    const onDragStart = (e: DragEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      // Preserve native dragging for <a href> links so users can drag links to open in another tab
+      const link = target.closest('a[href]');
+      if (link) return;
+      e.preventDefault();
+    };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('selectstart', onSelectStart);
+    document.addEventListener('dragstart', onDragStart);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('selectstart', onSelectStart);
+      document.removeEventListener('dragstart', onDragStart);
+    };
   }, [terminalOpen]);
 
   return (
-    <div className="min-h-screen bg-chassis text-ink">
-      <WorkbenchHeader
+    <div className="aegis-site" data-theme={themeId}>
+      <AegisShellChrome
         activeThemeId={themeId}
-        onSelectTheme={handleSelectTheme}
+        onSelectTheme={setThemeId}
         onOpenTerminal={() => setTerminalOpen(true)}
       />
 
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route
-            path="/"
-            element={<HomeWorkbench onOpenTerminal={() => setTerminalOpen(true)} />}
-          />
-          <Route path="/node/:slug" element={<ToolDestinationPage />} />
-          <Route path="*" element={<ToolDestinationPage />} />
-        </Routes>
-      </AnimatePresence>
+      <Routes>
+        <Route path="/" element={<HomeWorkbench onOpenTerminal={() => setTerminalOpen(true)} />} />
+        <Route path="/node/:slug" element={<ToolDestinationPage />} />
+        <Route path="*" element={<ToolDestinationPage />} />
+      </Routes>
 
       <CyberTerminalModal
         isOpen={terminalOpen}
         onClose={() => setTerminalOpen(false)}
-        onSelectTheme={handleSelectTheme}
+        onSelectTheme={setThemeId}
       />
     </div>
   );
@@ -118,8 +95,8 @@ function WorkbenchRoutes() {
 
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <WorkbenchRoutes />
+    <BrowserRouter basename={ROUTER_BASENAME}>
+      <AppShell />
     </BrowserRouter>
   );
 }

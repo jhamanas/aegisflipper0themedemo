@@ -71,7 +71,7 @@ export function CyberTerminalModal({
         { kind: 'output', text: '  whoami                 Display AEGIS club overview & location' },
         { kind: 'output', text: '  stats                  Print live roster, events & achievement metrics' },
         { kind: 'output', text: '  events                 List flagship AEGIS hackathons & CTFs' },
-        { kind: 'output', text: '  theme <mode>           Switch LCD mode: amber | green | cyan | red' },
+        { kind: 'output', text: '  theme <mode>           Switch theme: futuristic | flipper | dark | light | minimal' },
         { kind: 'output', text: '  clear                  Clear terminal output' },
         { kind: 'output', text: '  exit                   Close terminal' },
       ]);
@@ -123,20 +123,24 @@ export function CyberTerminalModal({
 
     if (cmd === 'theme') {
       const map: Record<string, HardwareThemeId> = {
-        amber: 'flipper-amber',
-        orange: 'flipper-amber',
-        green: 'phosphor-green',
-        cyan: 'sdr-cyan',
-        red: 'redteam-crimson',
-        crimson: 'redteam-crimson',
+        futuristic: 'futuristic',
+        mint: 'futuristic',
+        green: 'futuristic',
+        flipper: 'flipper',
+        amber: 'flipper',
+        orange: 'flipper',
+        dark: 'dark',
+        cyan: 'dark',
+        light: 'light',
+        minimal: 'minimal',
       };
       const target = map[arg];
       if (!target) {
-        pushLines([{ kind: 'error', text: 'Usage: theme <amber|green|cyan|red>' }]);
+        pushLines([{ kind: 'error', text: 'Usage: theme <futuristic|flipper|dark|light|minimal>' }]);
         return;
       }
       onSelectTheme(target);
-      pushLines([{ kind: 'accent', text: `Switched hardware backlight to: ${target}` }]);
+      pushLines([{ kind: 'accent', text: `Switched workbench theme to: ${target}` }]);
       return;
     }
 

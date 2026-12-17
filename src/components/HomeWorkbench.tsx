@@ -1,18 +1,29 @@
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowUpRight,
+  Compass,
   Cpu,
-  Radio,
+  Instagram,
+  Linkedin,
+  MapPin,
+  Plus,
   Search,
-  ShieldCheck,
   Terminal,
-  Wrench,
-  X,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { AEGIS_ABOUT, AEGIS_CONTACT } from '../data/aegisClubData';
-import { CORE_FLIPPER_MODULE, TOOL_MODULES, type ToolModuleConfig } from '../data/toolkitConfig';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  AEGIS_ABOUT,
+  AEGIS_ACHIEVEMENTS,
+  AEGIS_CONTACT,
+  AEGIS_LOCATION,
+} from '../data/aegisClubData';
+import {
+  ALL_MODULES,
+  CORE_FLIPPER_MODULE,
+  TOOL_MODULES,
+  type ToolModuleConfig,
+} from '../data/toolkitConfig';
 import { FlipperZeroHero } from './tools/FlipperZeroHero';
 import { HardwareDeviceArtwork } from './tools/HardwareDeviceArtwork';
 
@@ -20,283 +31,654 @@ interface HomeWorkbenchProps {
   onOpenTerminal: () => void;
 }
 
-const GROUP_FILTERS = [
-  { id: 'all', label: 'All Hardware (12)' },
-  { id: 'core', label: 'Core & Roster' },
-  { id: 'operations', label: 'Events, SANDBOX & CTFs' },
-  { id: 'archive', label: 'Awards, Gallery & Mentors' },
-  { id: 'comms', label: 'Campus HQ & Comms' },
-] as const;
+type ToolGroupFilter = 'all' | ToolModuleConfig['group'];
 
-type GroupFilterId = (typeof GROUP_FILTERS)[number]['id'];
+const COPYRIGHT_YEAR = 2026;
+
+const FILTER_TABS: Array<{ id: ToolGroupFilter; label: string }> = [
+  { id: 'all', label: 'All Tools' },
+  { id: 'core', label: 'Core Roster' },
+  { id: 'operations', label: 'Events & Ops' },
+  { id: 'archive', label: 'Archives' },
+  { id: 'comms', label: 'Campus & Comms' },
+];
+
+const SQUAD_PREVIEWS = [
+  {
+    code: '.01',
+    name: 'Tech Squad',
+    summary:
+      'Develop CTF challenges, build defensive/offensive security tools, and lead peer technical workshops.',
+    hardware: 'Bus Pirate v5 + HackRF One',
+    deviceType: 'bus-pirate' as const,
+  },
+  {
+    code: '.02',
+    name: 'Operations Squad',
+    summary:
+      'Plan auditoriums, coordinate 24-hour hackathon schedules, and keep campus missions running overnight.',
+    hardware: 'Ubertooth Vault + Command Node',
+    deviceType: 'ubertooth-vault' as const,
+  },
+  {
+    code: '.03',
+    name: 'Media Squad',
+    summary:
+      'Photograph flagship builds, produce visual stories, and document every lab & competition moment.',
+    hardware: 'ESP32-CAM Recon Rig',
+    deviceType: 'esp32-cam' as const,
+  },
+  {
+    code: '.04',
+    name: 'Cultural Squad',
+    summary:
+      'Host interactive campus games and GlitchCraft quests that welcome new students into cyber security.',
+    hardware: 'Meshtastic T-Beam LoRa',
+    deviceType: 'meshtastic-lora' as const,
+  },
+];
+
+function OrbitVisual({ variant = 0 }: { variant?: 0 | 1 }) {
+  return (
+    <svg viewBox="0 0 400 230" fill="none" aria-hidden="true" className="aegis-orbit">
+      {Array.from({ length: 16 }, (_, idx) => (
+        <g key={idx} style={{ ['--n' as string]: idx }}>
+          <ellipse
+            cx="200"
+            cy="115"
+            rx={variant === 0 ? 12 + idx * 11 : 164}
+            ry={variant === 0 ? 94 : 40}
+            transform={variant === 0 ? undefined : `rotate(${idx * 10} 200 115)`}
+            stroke="currentColor"
+            strokeOpacity="0.28"
+          />
+          <circle
+            cx={variant === 0 ? 26 + idx * 22 : 200 + 164 * Math.cos(idx * 0.39)}
+            cy={variant === 0 ? 115 : 115 + 86 * Math.sin(idx * 0.39)}
+            r="3.2"
+            fill="var(--accent)"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 export function HomeWorkbench({ onOpenTerminal }: HomeWorkbenchProps) {
-  const [activeGroup, setActiveGroup] = useState<GroupFilterId>('all');
+  const navigate = useNavigate();
+  const [activeGroup, setActiveGroup] = useState<ToolGroupFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSquadIdx, setActiveSquadIdx] = useState(0);
 
-  const visibleTools = useMemo(() => {
-    const byGroup =
-      activeGroup === 'all'
-        ? TOOL_MODULES
-        : TOOL_MODULES.filter((t) => t.group === activeGroup);
+  const groupCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: TOOL_MODULES.length };
+    for (const mod of TOOL_MODULES) {
+      counts[mod.group] = (counts[mod.group] ?? 0) + 1;
+    }
+    return counts;
+  }, []);
 
+  const filteredModules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return byGroup;
-    return byGroup.filter(
-      (t) =>
-        t.title.toLowerCase().includes(q) ||
-        t.toolName.toLowerCase().includes(q) ||
-        t.protocol.toLowerCase().includes(q) ||
-        t.shortDescription.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q)
-    );
+    return TOOL_MODULES.filter((mod) => {
+      const catMatch = activeGroup === 'all' || mod.group === activeGroup;
+      if (!catMatch) return false;
+      if (!q) return true;
+      return (
+        mod.title.toLowerCase().includes(q) ||
+        mod.toolName.toLowerCase().includes(q) ||
+        mod.protocol.toLowerCase().includes(q) ||
+        mod.shortDescription.toLowerCase().includes(q)
+      );
+    });
   }, [activeGroup, searchQuery]);
 
+  const handleSelectModule = (mod: ToolModuleConfig) => {
+    navigate(mod.destinationUrl);
+  };
+
   return (
-    <main className="esd-mat-grid min-h-screen pb-16">
-      {/* HERO SECTION: AEGIS Command Core + Interactive Flipper Zero */}
-      <section className="mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 lg:pt-12">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Left Hero Copy & Telemetry */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-6"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full border border-signal/45 bg-panel px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-signal uppercase">
-              <Radio className="h-3.5 w-3.5 animate-pulse" />
-              <span>{AEGIS_ABOUT.badge}</span>
-            </div>
+    <main>
+      {/* 1. 5x5 Bento Tile Hero with Interactive Flipper Zero Centerpiece */}
+      <section className="aegis-hero" aria-label="AEGIS Hero Showcase">
+        <div className="aegis-tiles" aria-hidden="true">
+          {Array.from({ length: 25 }, (_, i) => (
+            <div className="aegis-tile" key={i} />
+          ))}
+        </div>
+        <div className="aegis-hero-glow" aria-hidden="true" />
 
-            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-              BUILD. BREAK.
-              <span className="block text-signal">DEFEND &amp; REPEAT.</span>
-            </h1>
+        {/* Giant Pixel Display Wordmark behind Flipper Zero */}
+        <h1 className="aegis-hero-wordmark" aria-label="AEGIS">
+          {['A', 'E', 'G', 'I', 'S'].map((letter, idx) => (
+            <span className="aegis-hero-letter" aria-hidden="true" key={idx}>
+              {letter}
+            </span>
+          ))}
+        </h1>
 
-            <p className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-ink-muted sm:text-base">
-              {AEGIS_ABOUT.lead}
-            </p>
+        {/* Corner 1: Greeting + Campus */}
+        <div className="aegis-hero-corner aegis-hero-hello">
+          <div>
+            HELLO,
+            <br />
+            WE ARE
+            <br />
+            AEGIS.
+          </div>
+          <span className="mt-2 block text-[10px] opacity-80 sm:text-[11px]">
+            DSCE · Bengaluru
+          </span>
+        </div>
 
-            {/* Quick Action Buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                to={CORE_FLIPPER_MODULE.destinationUrl}
-                className="hw-keycap inline-flex items-center gap-2 rounded-lg border border-signal bg-signal px-4 py-2.5 font-mono text-xs font-bold tracking-[0.14em] text-chassis uppercase transition-transform hover:-translate-y-0.5"
-              >
-                <Cpu className="h-4 w-4" />
-                <span>About AEGIS Core</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+        {/* Corner 2: Hardware Icon */}
+        <div className="aegis-hero-corner aegis-hero-planet" aria-hidden="true">
+          <Compass className="h-9 w-9 sm:h-14 sm:w-14" strokeWidth={1.15} />
+        </div>
 
-              <Link
-                to="/node/events"
-                className="hw-keycap inline-flex items-center gap-2 rounded-lg border border-white/20 bg-panel px-4 py-2.5 font-mono text-xs font-medium tracking-[0.14em] text-ink uppercase transition-colors hover:border-signal hover:text-signal"
-              >
-                <span>Events &amp; Hackathons</span>
-              </Link>
+        {/* Corner 3: Identity Label */}
+        <div className="aegis-hero-corner aegis-hero-identity">
+          Cyber
+          <br />
+          Security
+          <br />
+          Toolkit.
+        </div>
 
-              <button
-                type="button"
-                onClick={onOpenTerminal}
-                className="hw-keycap inline-flex cursor-pointer items-center gap-2 rounded-lg border border-signal/40 bg-panel-elevated px-3.5 py-2.5 font-mono text-xs text-signal uppercase transition-colors hover:border-signal"
-              >
-                <Terminal className="h-4 w-4" />
-                <span>Open CLI</span>
-              </button>
-            </div>
+        {/* Centerpiece: Original Flipper Zero AEGIS-ZERO with Solid Black-Shield LCD Emblem */}
+        <div className="aegis-hero-centerpiece">
+          <div className="w-full max-w-[490px]">
+            <FlipperZeroHero onSelectModule={handleSelectModule} />
+          </div>
+        </div>
 
-            {/* Live Hardware Stats Strip */}
-            <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {AEGIS_ABOUT.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-lg border border-white/10 bg-panel/90 p-3"
-                >
-                  <div className="font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">
-                    {stat.label}
-                  </div>
-                  <div className="mt-1 font-display text-sm font-bold text-signal sm:text-base">
-                    {stat.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+        {/* Corner 4: Direct Multipage CTA */}
+        <Link to="/node/events" className="aegis-hero-corner aegis-hero-explore">
+          <ArrowRight className="h-5 w-5" />
+          <span>Explore events</span>
+        </Link>
 
-          {/* Right Hero: Interactive Flipper Zero Multi-Tool */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-6"
-          >
-            <FlipperZeroHero />
-          </motion.div>
+        {/* Corner 5: Barcode Telemetry */}
+        <div className="aegis-hero-corner aegis-hero-barcode" aria-hidden="true">
+          <i className="aegis-barcode-bars" />
+          <span>AEGIS_CSCY</span>
         </div>
       </section>
 
-      {/* HARDWARE TOOLKIT WORKBENCH GRID */}
-      <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
-        {/* Workbench Header & Filter Bar */}
-        <div className="rounded-xl border border-signal/30 bg-panel/90 p-4 sm:p-5">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            <div>
-              <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-signal uppercase">
-                <Wrench className="h-3.5 w-3.5" />
-                <span>CYBERSECURITY HARDWARE BAY // 12 SPECIALIZED MODULES</span>
-              </div>
-              <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                Select a Tool Module to Inspect AEGIS Club Intel
-              </h2>
-            </div>
-
-            {/* Search Input */}
-            <label className="relative flex w-full items-center lg:w-72">
-              <Search className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-signal" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter tool, protocol, section..."
-                className="w-full rounded-lg border border-white/15 bg-chassis py-2 pr-8 pl-9 font-mono text-xs text-ink placeholder:text-ink-muted/60 focus:border-signal focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear filter"
-                  className="absolute right-2.5 cursor-pointer text-ink-muted hover:text-ink"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </label>
+      {/* 2. Mint Gradient About + Story + Bento Metrics */}
+      <div className="aegis-mint">
+        <section className="aegis-wrap pb-10">
+          <div className="aegis-center">
+            <span className="aegis-eyebrow">{AEGIS_ABOUT.badge}</span>
+            <h2 className="aegis-heading-xl">Where Curiosity Meets Action</h2>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed opacity-85 sm:text-lg">
+              {AEGIS_ABOUT.lead}
+            </p>
           </div>
 
-          {/* Group Filter Tabs */}
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-3">
-            {GROUP_FILTERS.map((grp) => {
-              const active = activeGroup === grp.id;
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Left: Interactive Hardware Bench Card */}
+            <div className="rounded-[22px] bg-[var(--ink)] p-6 text-[var(--primary)] shadow-2xl sm:p-8 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+                <div className="flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase">
+                  <Cpu className="h-4 w-4" />
+                  <span>AEGIS-ZERO // CORE BENCH</span>
+                </div>
+                <span className="rounded-full bg-[var(--primary)] px-3 py-0.5 font-mono text-[10px] font-bold text-[var(--ink)] uppercase">
+                  {ALL_MODULES.length} Mounted Pages
+                </span>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                <div className="sm:col-span-5">
+                  <div className="mx-auto flex h-44 w-full max-w-[220px] items-center justify-center rounded-2xl border border-white/15 bg-black/30 p-4">
+                    <HardwareDeviceArtwork
+                      type={CORE_FLIPPER_MODULE.deviceType}
+                      className="h-full w-full"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-3 sm:col-span-7">
+                  <div className="font-mono text-xs tracking-[0.14em] text-white/70 uppercase">
+                    {CORE_FLIPPER_MODULE.toolCode}
+                  </div>
+                  <h3 className="aegis-heading text-2xl font-semibold text-white sm:text-3xl">
+                    {CORE_FLIPPER_MODULE.toolName}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-white/80">
+                    {CORE_FLIPPER_MODULE.shortDescription}
+                  </p>
+                  <div className="flex flex-wrap gap-2.5 pt-2">
+                    <Link
+                      to={CORE_FLIPPER_MODULE.destinationUrl}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 font-mono text-xs font-bold tracking-[0.12em] text-[var(--ink)] uppercase transition-transform hover:-translate-y-0.5"
+                    >
+                      <span>Open About Page</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={onOpenTerminal}
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/25 px-4 py-2.5 font-mono text-xs tracking-[0.12em] text-white uppercase transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                    >
+                      <Terminal className="h-3.5 w-3.5" />
+                      <span>CLI Shell</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Club Mission & Culture */}
+            <div className="space-y-6 lg:col-span-5">
+              <div>
+                <h3 className="aegis-heading text-2xl font-semibold sm:text-3xl">
+                  Execution First
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed opacity-85 sm:text-base">
+                  {AEGIS_ABOUT.missionParagraphs[1]}
+                </p>
+              </div>
+              <div className="border-t border-[var(--line)] pt-5">
+                <h3 className="aegis-heading text-2xl font-semibold sm:text-3xl">
+                  Curiosity Into Results
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed opacity-85 sm:text-base">
+                  {AEGIS_ABOUT.missionParagraphs[2]}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Metrics Bento Grid (Each Card Links to a Dedicated Subpage) */}
+        <section className="aegis-wrap pt-4" id="journey">
+          <div className="aegis-center">
+            <span className="aegis-eyebrow">Our journey</span>
+            <h2 className="aegis-heading-xl">The club in numbers</h2>
+          </div>
+
+          <div className="aegis-metrics">
+            <Link to="/node/members" className="aegis-metric m-dark m0">
+              <span className="font-mono text-xs tracking-[0.12em] uppercase">Active members</span>
+              <b>50+</b>
+              <div className="aegis-bars" aria-hidden="true">
+                {Array.from({ length: 24 }, (_, idx) => (
+                  <i
+                    key={idx}
+                    style={{
+                      ['--n' as string]: idx,
+                      height: `${24 + 62 * Math.abs(Math.sin(idx * 0.31))}%`,
+                    }}
+                  />
+                ))}
+              </div>
+            </Link>
+
+            <Link to="/node/events" className="aegis-metric m1">
+              <span className="font-mono text-xs tracking-[0.12em] uppercase">Major events</span>
+              <b>6+</b>
+              <OrbitVisual variant={1} />
+            </Link>
+
+            <Link to="/node/sandbox" className="aegis-metric m-dark m2">
+              <span className="font-mono text-xs tracking-[0.12em] uppercase">Sandbox hackers</span>
+              <b>240+</b>
+              <div className="aegis-bars" aria-hidden="true">
+                {Array.from({ length: 24 }, (_, idx) => (
+                  <i
+                    key={idx}
+                    style={{
+                      ['--n' as string]: idx,
+                      height: `${24 + 62 * Math.abs(Math.sin(idx * 0.27 + 2))}%`,
+                    }}
+                  />
+                ))}
+              </div>
+            </Link>
+
+            <Link to="/node/achievements" className="aegis-metric m3">
+              <span className="font-mono text-xs tracking-[0.12em] uppercase">National honors</span>
+              <b>7+</b>
+              <OrbitVisual variant={0} />
+            </Link>
+
+            <Link to="/node/glitchcraft" className="aegis-metric m-dark m4">
+              <span className="font-mono text-xs tracking-[0.12em] uppercase">Tool pages</span>
+              <b>{ALL_MODULES.length}</b>
+              <div className="aegis-bars" aria-hidden="true">
+                {Array.from({ length: 24 }, (_, idx) => (
+                  <i
+                    key={idx}
+                    style={{
+                      ['--n' as string]: idx,
+                      height: `${22 + 64 * Math.abs(Math.sin(idx * 0.34 + 4))}%`,
+                    }}
+                  />
+                ))}
+              </div>
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      {/* 3. Marquee Ticker Strip */}
+      <div className="aegis-marquee" aria-hidden="true">
+        <div className="aegis-marquee-track">
+          {[0, 1, 2, 3].map((idx) => (
+            <span key={idx} className="px-4">
+              WHERE CURIOSITY MEETS ACTION ✳ AEGIS DSCE ✳ BUILD · BREAK · DEFEND ✳
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. Original Hardware & Circuit Tool Bay (.aegis-projects Grid) */}
+      <section className="aegis-wrap" id="hardware-bay">
+        <div className="aegis-center">
+          <span className="aegis-eyebrow">Hardware &amp; Circuit Bay // 12 Dedicated Pages</span>
+          <h2 className="aegis-heading-xl">Cybersecurity Tool Objects</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm opacity-80 sm:text-base">
+            Every circuit and cybersecurity device below opens its own dedicated page with authentic
+            AEGIS club rosters, CTF missions, SANDBOX winners, photos, and live tools.
+          </p>
+        </div>
+
+        {/* Filters + Search Bar */}
+        <div className="mb-8 flex flex-col items-center gap-4">
+          <div className="flex flex-wrap justify-center gap-2">
+            {FILTER_TABS.map((tab) => {
+              const count = groupCounts[tab.id] ?? 0;
+              const isPressed = activeGroup === tab.id;
               return (
                 <button
-                  key={grp.id}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setActiveGroup(grp.id)}
-                  className={`cursor-pointer rounded-md border px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] uppercase transition-colors ${
-                    active
-                      ? 'border-signal bg-signal text-chassis font-bold'
-                      : 'border-white/15 bg-chassis/70 text-ink-muted hover:border-signal/60 hover:text-ink'
-                  }`}
+                  aria-pressed={isPressed}
+                  onClick={() => setActiveGroup(tab.id)}
+                  className="aegis-filter-btn"
                 >
-                  {grp.label}
+                  {tab.label} [{count}]
                 </button>
               );
             })}
           </div>
+
+          <label className="flex w-full max-w-xs items-center gap-2.5 border-b border-[var(--line)] px-2 py-2">
+            <Search className="h-4 w-4 opacity-70" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search tool or page..."
+              aria-label="Search cybersecurity hardware tools"
+              className="w-full bg-transparent font-mono text-xs text-[var(--text)] placeholder:opacity-50 focus:outline-none"
+            />
+          </label>
         </div>
 
-        {/* Grid of Hardware Tool Cards */}
-        {visibleTools.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-white/15 bg-panel p-10 text-center font-mono text-xs text-ink-muted">
-            No hardware modules match "{searchQuery}". Clear the filter to inspect all 12 tools.
-          </div>
-        ) : (
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {visibleTools.map((tool, index) => (
-              <ToolModuleCard key={tool.id} tool={tool} index={index} />
-            ))}
-          </div>
-        )}
+        {/* Tool Cards Grid (.aegis-projects) */}
+        <div className="aegis-projects">
+          {filteredModules.map((mod) => (
+            <Link key={mod.id} to={mod.destinationUrl} className="aegis-project group">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--primary)] uppercase">
+                <span className="truncate aegis-theme-text-adjust">{mod.toolCode}</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+
+              <div className="my-5 flex h-44 items-center justify-center rounded-2xl border border-[var(--line)] bg-black/15 p-4 transition-colors group-hover:border-[var(--primary)]">
+                <HardwareDeviceArtwork
+                  type={mod.deviceType}
+                  className="h-full w-full max-w-[200px]"
+                />
+              </div>
+
+              <h3 className="aegis-heading text-2xl font-semibold">{mod.title}</h3>
+              <p className="mt-2 mb-5 text-sm leading-relaxed opacity-80">
+                {mod.shortDescription}
+              </p>
+
+              <div className="aegis-project-chips">
+                <span className="aegis-project-chip">{mod.toolName}</span>
+                <span className="aegis-project-chip">{mod.specs.band}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      {/* BOTTOM TACTICAL WORKBENCH FOOTER */}
-      <footer className="mx-auto mt-14 max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-white/12 bg-panel/85 p-5 sm:flex-row sm:items-center">
-          <div>
-            <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-signal uppercase">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>{AEGIS_ABOUT.founded}</span>
-            </div>
-            <p className="mt-1 font-sans text-xs text-ink-muted">
-              Official Cyber Security Club · Dept. of CSE (Cyber Security) · {AEGIS_CONTACT.email}
-            </p>
+      {/* 5. Mint Club Departments Accordion + Honors Rows */}
+      <section className="aegis-mint">
+        <div className="aegis-wrap">
+          <div className="aegis-center">
+            <span className="aegis-eyebrow">Club Departments // Squad Architecture</span>
+            <h2 className="aegis-heading-xl">Four teams. One club.</h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {AEGIS_CONTACT.socials.map((soc) => (
-              <a
-                key={soc.label}
-                href={soc.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-white/15 bg-chassis px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase transition-colors hover:border-signal hover:text-signal"
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Active Squad Hardware Visual */}
+            <div className="rounded-[22px] bg-[var(--ink)] p-6 text-[var(--primary)] lg:col-span-5">
+              <div className="font-mono text-xs tracking-[0.14em] text-white/70 uppercase">
+                Active Squad Node {SQUAD_PREVIEWS[activeSquadIdx].code}
+              </div>
+              <h3 className="aegis-heading mt-2 text-2xl font-semibold text-white">
+                {SQUAD_PREVIEWS[activeSquadIdx].name}
+              </h3>
+              <div className="my-5 flex h-48 items-center justify-center rounded-xl border border-white/15 bg-black/30 p-4">
+                <HardwareDeviceArtwork
+                  type={SQUAD_PREVIEWS[activeSquadIdx].deviceType}
+                  className="h-full w-full max-w-[200px]"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                <span>{SQUAD_PREVIEWS[activeSquadIdx].hardware}</span>
+                <Link
+                  to="/node/teams"
+                  className="inline-flex items-center gap-1 underline underline-offset-4"
+                >
+                  Open Teams Page <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Expandable Squad Rows */}
+            <div className="lg:col-span-7">
+              {SQUAD_PREVIEWS.map((sq, idx) => {
+                const isOpen = idx === activeSquadIdx;
+                return (
+                  <button
+                    key={sq.code}
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setActiveSquadIdx(idx)}
+                    className="grid w-full cursor-pointer grid-cols-[64px_1fr_auto] items-center gap-3 border-t border-[var(--line)] py-5 text-left"
+                  >
+                    <span className="font-[Silkscreen] text-xl">{sq.code}</span>
+                    <div>
+                      <strong className="aegis-heading block text-2xl sm:text-4xl">{sq.name}</strong>
+                      {isOpen && (
+                        <p className="mt-2 max-w-xl text-sm leading-relaxed opacity-85">
+                          {sq.summary}
+                        </p>
+                      )}
+                    </div>
+                    <Plus
+                      className={`h-5 w-5 transition-transform duration-300 ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+              <div className="border-t border-[var(--line)] pt-5">
+                <Link
+                  to="/node/teams"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--ink)] px-5 py-3 font-mono text-xs font-bold tracking-[0.12em] text-[var(--primary)] uppercase transition-transform hover:-translate-y-0.5"
+                >
+                  <span>Inspect All 4 Squads</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Hall of Fame Preview Rows */}
+          <div className="mt-20">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="aegis-eyebrow">Our results // National &amp; Campus</span>
+                <h2 className="aegis-heading text-4xl font-semibold sm:text-5xl">Achievements</h2>
+              </div>
+              <Link
+                to="/node/achievements"
+                className="font-mono text-xs font-bold tracking-[0.12em] uppercase underline underline-offset-4"
               >
-                {soc.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
-}
-
-function ToolModuleCard({ tool, index }: { tool: ToolModuleConfig; index: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.3) }}
-    >
-      <Link
-        to={tool.destinationUrl}
-        className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-panel transition-all duration-200 hover:-translate-y-1 hover:border-signal hover:shadow-[0_14px_40px_rgba(0,0,0,0.65),0_0_24px_color-mix(in_srgb,var(--hw-signal)_20%,transparent)]"
-      >
-        <div>
-          {/* Top Hardware Telemetry Header */}
-          <div className="flex items-center justify-between border-b border-white/10 bg-panel-elevated/80 px-4 py-2.5 font-mono text-[9px] tracking-[0.16em] uppercase">
-            <span className="inline-flex items-center gap-1.5 text-signal">
-              <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_6px_var(--hw-secondary)]" />
-              {tool.toolCode}
-            </span>
-            <span className="text-ink-muted">{tool.protocol}</span>
-          </div>
-
-          {/* Recessed ESD Hardware Schematic Bay */}
-          <div className="relative flex items-center justify-center border-b border-white/10 bg-chassis/90 px-4 py-4">
-            <HardwareDeviceArtwork
-              type={tool.deviceType}
-              className="h-24 w-full transition-transform duration-300 group-hover:scale-[1.04]"
-            />
-            <span className="absolute right-3 bottom-2 rounded border border-signal/35 bg-panel/90 px-1.5 py-0.5 font-mono text-[8px] tracking-wider text-signal uppercase">
-              {tool.toolName}
-            </span>
-          </div>
-
-          {/* Club Section Info */}
-          <div className="p-4">
-            <div className="flex items-center justify-between gap-2 font-mono text-[9px] tracking-[0.16em] text-ink-muted uppercase">
-              <span>{tool.category}</span>
-              <span className="text-signal">{tool.telemetryBadge}</span>
+                Full Hall of Fame ({AEGIS_ACHIEVEMENTS.length})
+              </Link>
             </div>
-            <h3 className="mt-1.5 font-display text-lg font-bold tracking-tight text-ink transition-colors group-hover:text-signal">
-              {tool.title}
-            </h3>
-            <p className="mt-1.5 font-sans text-xs leading-relaxed text-ink-muted">
-              {tool.shortDescription}
-            </p>
+
+            <div>
+              {AEGIS_ACHIEVEMENTS.slice(0, 4).map((award, idx) => (
+                <Link key={award.id} to="/node/achievements" className="aegis-award group">
+                  <span className="aegis-award-hide-mobile font-[Silkscreen] text-2xl opacity-75">
+                    .0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 className="aegis-heading text-xl font-semibold sm:text-2xl">
+                      {award.title}
+                    </h3>
+                    <p className="mt-1 text-sm opacity-80">
+                      {award.rank} · {award.date} · {award.members.join(', ')}
+                    </p>
+                  </div>
+                  <span className="aegis-award-hide-mobile font-mono text-xs uppercase opacity-70">
+                    {award.subtitle}
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 justify-self-end transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Bottom Spec Strip */}
-        <div className="flex items-center justify-between border-t border-white/10 bg-chassis/60 px-4 py-2.5 font-mono text-[10px]">
-          <span className="truncate text-ink-muted">{tool.specs.interface}</span>
-          <span className="inline-flex shrink-0 items-center gap-1 font-bold tracking-[0.14em] text-signal uppercase">
-            Inspect <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </div>
-      </Link>
-    </motion.div>
+      {/* 6. Closing Gradient + Join CTA + Giant Footer */}
+      <div className="aegis-closing">
+        <section className="aegis-join" id="join">
+          <span className="aegis-eyebrow">Membership // DSCE Bengaluru</span>
+          <h2>Join AEGIS</h2>
+          <p className="mx-auto max-w-xl text-base leading-relaxed opacity-85 sm:text-lg">
+            Curious about ethical hacking, hardware tooling, CTFs, or defense? Pick a squad or
+            transmit an inquiry directly to our operations desk.
+          </p>
+          <Link
+            to="/node/contact"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[var(--ink)] px-6 py-3.5 font-mono text-xs font-bold tracking-[0.14em] text-[var(--primary)] uppercase transition-transform hover:-translate-y-1"
+          >
+            <span>Open Recruitment Channel</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </section>
+
+        <footer className="mx-auto w-[86%] max-w-[1380px] pt-16 pb-28 text-sm">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            <div className="space-y-3">
+              <h3 className="aegis-heading text-xl font-semibold text-[var(--primary)] aegis-theme-text-adjust">
+                Contact
+              </h3>
+              <a
+                href={`mailto:${AEGIS_CONTACT.email}`}
+                className="block underline-offset-4 hover:underline"
+              >
+                {AEGIS_CONTACT.email}
+              </a>
+              <Link
+                to="/node/location"
+                className="flex items-start gap-2 underline-offset-4 hover:underline"
+              >
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {AEGIS_LOCATION.department}
+                  <br />
+                  {AEGIS_LOCATION.address}
+                </span>
+              </Link>
+              <div className="flex flex-wrap gap-4 pt-1">
+                {AEGIS_CONTACT.socials.map((soc) => (
+                  <a
+                    key={soc.url}
+                    href={soc.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
+                  >
+                    {soc.label.toLowerCase().includes('insta') ? (
+                      <Instagram className="h-4 w-4" />
+                    ) : (
+                      <Linkedin className="h-4 w-4" />
+                    )}
+                    <span>{soc.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="aegis-heading text-xl font-semibold text-[var(--primary)] aegis-theme-text-adjust">
+                Coordinators &amp; Repo
+              </h3>
+              <p className="opacity-80">{AEGIS_CONTACT.facultyCoordinator}</p>
+              <p className="opacity-80">{AEGIS_CONTACT.studentCoordinators.join(', ')}</p>
+              <div className="flex flex-wrap gap-3 pt-1 font-mono text-xs">
+                <a
+                  href="https://github.com/jhamanas/aegisflipper0themedemo"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  GitHub Repo
+                </a>
+                <a
+                  href="https://github.com/jhamanas/aegisclubsite-circuittheme"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  Circuit Reference
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="aegis-heading mb-3 text-xl font-semibold text-[var(--primary)] aegis-theme-text-adjust">
+                Pages ({ALL_MODULES.length})
+              </h3>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+                {ALL_MODULES.map((mod) => (
+                  <Link
+                    key={mod.id}
+                    to={mod.destinationUrl}
+                    className="truncate text-xs opacity-85 underline-offset-4 hover:opacity-100 hover:underline"
+                  >
+                    {mod.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="aegis-footer-logo" aria-hidden="true">
+            AEGIS
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-5 font-mono text-xs opacity-75">
+            <span>© {COPYRIGHT_YEAR} AEGIS · Department of CSE (Cyber Security), DSCE</span>
+            <Link to="/node/core-processor" className="underline underline-offset-4">
+              Core Processor Node -&gt;
+            </Link>
+          </div>
+        </footer>
+      </div>
+    </main>
   );
 }

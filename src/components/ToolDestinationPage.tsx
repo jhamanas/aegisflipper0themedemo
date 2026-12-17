@@ -27,8 +27,8 @@ export function ToolDestinationPage() {
 
   if (!currentModule) {
     return (
-      <main className="esd-mat-grid min-h-screen px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-2xl rounded-xl border border-signal/40 bg-panel p-8 text-center">
+      <main className="esd-mat-grid min-h-screen px-4 pt-16 pb-28 sm:px-6">
+        <div className="mx-auto max-w-2xl rounded-[22px] border border-[var(--line)] bg-[var(--card)] p-8 text-center">
           <ShieldAlert className="mx-auto h-10 w-10 text-signal" />
           <h1 className="mt-4 font-display text-2xl font-bold text-ink">
             MODULE NOT MOUNTED // 404
@@ -118,69 +118,69 @@ export function ToolDestinationPage() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="esd-mat-grid min-h-screen pb-16"
+      className="esd-mat-grid min-h-screen pt-[46px] pb-28"
     >
-      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+      <div className="mx-auto w-[min(92%,1320px)] pt-4">
         {/* Top Breadcrumb Navigation */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/"
-            className="hw-keycap inline-flex items-center gap-2 rounded-md border border-white/15 bg-panel px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-ink uppercase transition-colors hover:border-signal hover:text-signal"
+            className="hw-keycap inline-flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 font-mono text-[11px] tracking-[0.14em] text-[var(--text)] uppercase transition-colors hover:border-[var(--primary)]"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-signal" />
             <span>Back to Workbench</span>
           </Link>
 
-          <div className="font-mono text-[10px] tracking-[0.18em] text-ink-muted uppercase">
+          <div className="font-mono text-[11px] tracking-[0.14em] opacity-75 uppercase">
             {currentModule.toolCode} · {currentModule.pageContent.sector}
           </div>
         </div>
 
-        {/* Device Inspector Header Card (skip redundant header if it's AboutClubView since About renders its own hero) */}
+        {/* Device Inspector Header Card */}
         {currentModule.sectionKind !== 'about' && (
-          <div className="mb-8 overflow-hidden rounded-2xl border border-signal/40 bg-panel">
-            <div className="grid grid-cols-1 items-center gap-6 p-5 sm:grid-cols-12 sm:p-6">
+          <div className="aegis-mint mb-8 overflow-hidden rounded-[24px] p-6 shadow-xl sm:p-8">
+            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
               {/* Left Device Schematic */}
-              <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-chassis p-4 sm:col-span-4">
+              <div className="flex flex-col items-center justify-center rounded-[18px] bg-[var(--ink)] p-5 text-[var(--primary)] sm:col-span-4">
                 <HardwareDeviceArtwork type={currentModule.deviceType} className="h-28 w-full" />
-                <div className="mt-2 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-signal uppercase">
+                <div className="mt-2.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] uppercase">
                   <Radio className="h-3 w-3 animate-pulse" />
                   <span>{currentModule.toolName}</span>
                 </div>
               </div>
 
               {/* Right Module Intel */}
-              <div className="sm:col-span-8">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-signal uppercase">
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <div className="text-[var(--ink)] sm:col-span-8">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.16em] uppercase">
+                  <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
                     <Cpu className="h-3.5 w-3.5 shrink-0" />
                     <span>{currentModule.category}</span>
                   </span>
-                  <span className="rounded border border-secondary/40 bg-secondary/10 px-2 py-0.5 text-[9px] whitespace-nowrap text-secondary">
+                  <span className="rounded-full bg-[var(--ink)] px-2.5 py-0.5 text-[10px] font-bold whitespace-nowrap text-[var(--primary)]">
                     {currentModule.specs.status}
                   </span>
                 </div>
 
-                <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+                <h1 className="aegis-heading mt-2.5 text-3xl font-bold tracking-tight sm:text-5xl">
                   {currentModule.title}
                 </h1>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-ink-muted">
+                <p className="mt-2.5 text-sm leading-relaxed opacity-85 sm:text-base">
                   {currentModule.pageContent.lead}
                 </p>
 
                 {/* Mini Hardware Spec Strip */}
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3 font-mono text-[10px]">
+                <div className="mt-5 grid grid-cols-3 gap-3 border-t border-[var(--line)] pt-3.5 font-mono text-[11px]">
                   <div>
-                    <div className="text-ink-muted uppercase">Interface</div>
-                    <div className="mt-0.5 text-ink">{currentModule.specs.interface}</div>
+                    <div className="opacity-65 uppercase">Interface</div>
+                    <div className="mt-0.5 font-semibold">{currentModule.specs.interface}</div>
                   </div>
                   <div>
-                    <div className="text-ink-muted uppercase">Band / Scope</div>
-                    <div className="mt-0.5 text-ink">{currentModule.specs.band}</div>
+                    <div className="opacity-65 uppercase">Band / Scope</div>
+                    <div className="mt-0.5 font-semibold">{currentModule.specs.band}</div>
                   </div>
                   <div>
-                    <div className="text-ink-muted uppercase">Metric</div>
-                    <div className="mt-0.5 text-signal">{currentModule.telemetryBadge}</div>
+                    <div className="opacity-65 uppercase">Metric</div>
+                    <div className="mt-0.5 font-bold">{currentModule.telemetryBadge}</div>
                   </div>
                 </div>
               </div>
@@ -192,10 +192,10 @@ export function ToolDestinationPage() {
         {renderSectionContent()}
 
         {/* Bottom Prev / Next Hardware Module Stepper */}
-        <div className="mt-12 grid grid-cols-1 gap-3 border-t border-white/10 pt-6 sm:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-3 border-t border-[var(--line)] pt-6 sm:grid-cols-2">
           <Link
             to={prevModule.destinationUrl}
-            className="group flex items-center justify-between rounded-xl border border-white/12 bg-panel p-4 transition-colors hover:border-signal"
+            className="group flex items-center justify-between rounded-[18px] border border-[var(--line)] bg-[var(--card)] p-4 transition-colors hover:border-[var(--primary)]"
           >
             <div className="flex min-w-0 items-center gap-3">
               <ArrowLeft className="h-4 w-4 shrink-0 text-signal transition-transform group-hover:-translate-x-0.5" />
@@ -213,7 +213,7 @@ export function ToolDestinationPage() {
 
           <Link
             to={nextModule.destinationUrl}
-            className="group flex items-center justify-between rounded-xl border border-white/12 bg-panel p-4 text-right transition-colors hover:border-signal"
+            className="group flex items-center justify-between rounded-[18px] border border-[var(--line)] bg-[var(--card)] p-4 text-right transition-colors hover:border-[var(--primary)]"
           >
             <div className="ml-auto flex min-w-0 items-center gap-3">
               <div className="min-w-0">
