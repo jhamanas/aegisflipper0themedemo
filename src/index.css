@@ -762,23 +762,6 @@ footer a {
   color: var(--primary);
 }
 
-#home .readout span:nth-child(2) {
-  grid-area: 1 / 5;
-  align-self: flex-end;
-  display: block;
-  font-weight: 500;
-  color: var(--text);
-}
-
-#home .readout span:last-child {
-  grid-area: 1 / 5;
-  align-self: flex-start;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--light);
-}
-
 /* Centerpiece Chrome Shield + Orbiting Radar Halo */
 #home .sculpture {
   position: absolute;
@@ -1368,11 +1351,6 @@ footer {
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #home .readout > span:nth-child(2) {
-    font-size: 10.5px;
-    line-height: 1.25;
-    text-align: right;
-  }
 }
 
 @media (min-width: 761px) and (max-width: 1024px) {
@@ -1533,30 +1511,16 @@ footer {
     height: min(6.2cqh, 24px);
   }
 
-  #home .readout > span:last-child {
-    grid-area: 1 / 4 / 2 / 6;
-    align-self: flex-start;
-    justify-self: flex-end;
-    font-size: clamp(10px, 2.4vw, 12px);
-    letter-spacing: 0.02em;
-    padding: 11px 11px 2px;
-    gap: 6px;
-  }
-
-  #home .readout > span:nth-child(2) {
-    display: none;
-  }
-
   #home .subtitle {
     grid-area: 1 / 4 / 2 / 6;
-    align-self: flex-end;
+    align-self: center;
     justify-self: flex-end;
     text-align: right;
     font-size: clamp(13px, 4vw, 18px);
     line-height: 1.08;
     letter-spacing: -0.03em;
     max-width: none;
-    padding: 2px 11px 11px;
+    padding: 4px 11px;
   }
 
   #home .sculpture {

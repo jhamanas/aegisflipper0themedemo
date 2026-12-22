@@ -70,15 +70,10 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
 
         {/* Bottom Telemetry Readout */}
         <div className="readout">
-          <Link to="/about">
+          <Link to="/about" aria-label="Open About & Modules">
             <ArrowDown size={16} />
             <span>Open About &amp; Modules</span>
           </Link>
-          <span>{AEGIS_OPTION2_COPY.tagline}</span>
-          <span>
-            <i className="beacon" />
-            System online
-          </span>
         </div>
       </section>
     </main>
