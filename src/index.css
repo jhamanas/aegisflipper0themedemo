@@ -626,19 +626,39 @@ footer a {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent);
 }
 
-#home .cell:is(.cell1, .cell3, .cell5, .cell9, .cell15, .cell19, .cell21, .cell23)::after {
+#home .cell:not(.cell0, .cell20)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, currentColor 0.8px, transparent 1px) 50% 50% / 12px 12px;
-  opacity: 0.16;
-  -webkit-mask-image: linear-gradient(110deg, black, transparent 67%);
-  mask-image: linear-gradient(110deg, black, transparent 67%);
+  pointer-events: none;
+  background: radial-gradient(circle at center, currentColor 0.9px, transparent 1.15px) 0 0 / 12px 12px;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(110deg, transparent 24%, black 45%, black 55%, transparent 76%);
+  mask-image: linear-gradient(110deg, transparent 24%, black 45%, black 55%, transparent 76%);
+  -webkit-mask-size: 320% 100%;
+  mask-size: 320% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: tileDotsTraverse 16s linear infinite;
+  animation-delay: calc(-16s + var(--col, 0) * 1.4s + var(--row, 0) * 0.4s);
 }
 
-#home .cell9::after,
+#home .cell4::after,
 #home .cell15::after {
-  opacity: 0.05;
+  opacity: 0.08;
+}
+
+@keyframes tileDotsTraverse {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    background-position: 0 0;
+  }
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+    background-position: 24px 12px;
+  }
 }
 
 .glow {
@@ -727,7 +747,7 @@ footer a {
 }
 
 #home .subtitle {
-  grid-area: 2 / 5;
+  grid-area: 1 / 5;
   align-self: center;
   font: 650 min(2.25vw, 4.1cqh) / 1 var(--body);
   color: var(--primary);

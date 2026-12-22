@@ -17,12 +17,18 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
         {/* 5x5 Bento Matrix Grid on desktop; consolidated 7-panel Option 2 grid on mobile */}
         <div className="matrixTiles" aria-hidden="true">
           {Array.from({ length: 25 }, (_, i) => {
-            const distance = Math.abs((i % 5) - 2) + Math.abs(Math.floor(i / 5) - 2);
+            const col = i % 5;
+            const row = Math.floor(i / 5);
+            const distance = Math.abs(col - 2) + Math.abs(row - 2);
             return (
               <div
                 key={i}
                 className={`cell cell${i}`}
-                style={{ ['--distance' as string]: distance }}
+                style={{
+                  ['--distance' as string]: distance,
+                  ['--col' as string]: col,
+                  ['--row' as string]: row,
+                }}
               />
             );
           })}
