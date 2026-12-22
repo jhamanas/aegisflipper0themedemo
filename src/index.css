@@ -622,6 +622,17 @@ footer a {
   color: var(--ink);
   font: 700 clamp(11px, 1vw, 18px) var(--mono);
   letter-spacing: 0.02em;
+  pointer-events: auto;
+  border-radius: var(--radius);
+  transition: background 0.3s, color 0.3s;
+}
+
+#home .kicker:hover {
+  background: #fcfffc;
+}
+
+#home .kicker:focus-visible {
+  outline-offset: -5px;
 }
 
 #home .kicker svg {

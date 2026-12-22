@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { AEGIS_OPTION2_COPY } from '../data/aegisClubData';
+import { AEGIS_LOCATION, AEGIS_OPTION2_COPY } from '../data/aegisClubData';
 import type { Option2ModalPayload } from './Option2HeaderDock';
 import { AtlasIcon, ChromeShieldSculpture } from './Option2Visuals';
 
@@ -30,10 +30,16 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
 
         {/* Hero Typography & Corner Blocks */}
         <div className="heroCopy">
-          <div className="kicker">
+          <a
+            href={AEGIS_LOCATION.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="kicker"
+            aria-label="Open DSCE Bengaluru campus location on Google Maps"
+          >
             <AtlasIcon />
             <span>DSCE &nbsp;/&nbsp; BENGALURU</span>
-          </div>
+          </a>
 
           <h1 aria-label={AEGIS_OPTION2_COPY.name}>
             {[...AEGIS_OPTION2_COPY.name].map((letter, idx) => (
