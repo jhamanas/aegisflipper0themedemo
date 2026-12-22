@@ -865,3 +865,106 @@ export const AEGIS_CONTACT = {
     },
   ],
 } as const;
+
+export const AEGIS_OPTION2_COPY = {
+  name: 'AEGIS',
+  location: 'DSCE · Bengaluru',
+  tagline: 'WHERE CURIOSITY MEETS ACTION',
+  mission:
+    'We believe real learning doesn’t happen in isolation or through theory alone. Through hackathons, CTFs, and hands-on security challenges, we build, break, and perform under pressure.',
+  vision:
+    'At AEGIS, problems are meant to be solved, not observed — turning curiosity into real engineering capability across defensive systems, cryptography, hardware, and AI security.',
+} as const;
+
+export const AEGIS_ACTIVITIES = [
+  {
+    title: 'Learn together',
+    description:
+      'Bring a laptop and a question. In a peer workshop, we work through a security puzzle and compare how each person approached it.',
+    tag: 'Workshops / Study groups',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769350426/internal/part_1/118b6fab-d76e-4a7c-ac32-7a062ade8315.webp',
+    fallbackImage: assetUrl('/assets/club/events/event-1.png'),
+  },
+  {
+    title: 'Find the flag',
+    description:
+      'A hidden clue, a ticking clock and a team to think with. Decipher and our internal Capture the Flag put students to the test.',
+    tag: 'Cryptography / Forensics / Web',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769350431/internal/part_1/7687d504-2a05-4545-ad4b-6445536680f7.webp',
+    fallbackImage: assetUrl('/assets/club/events/event-3.jpg'),
+  },
+  {
+    title: 'Build overnight',
+    description:
+      'At Sandbox, teams spend 24 hours turning a security problem into a working demo. The last step is explaining it to the judges.',
+    tag: 'Hackathons / Projects',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334592/13/part_2/img_5045.webp',
+    fallbackImage: assetUrl('/assets/club/events/event-2.png'),
+  },
+  {
+    title: 'Bring the campus in',
+    description:
+      'A competition needs more than code. Members design posters, host games, cover the action and welcome new faces at Glitchcraft.',
+    tag: 'Community / Media / Culture',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334195/13/part_1/b6f701fe-c302-48ac-a0d5-2f3b68ab3e33.webp',
+    fallbackImage: assetUrl('/assets/club/events/glitchcraft.png'),
+  },
+] as const;
+
+export const AEGIS_DOMAINS = [
+  {
+    id: 'Tech',
+    name: 'Tech',
+    description: 'Develop challenges, build tools and guide teammates through technical workshops.',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334601/13/part_2/img_5071.webp',
+    fallbackImage: assetUrl('/assets/club/events/event-1.png'),
+  },
+  {
+    id: 'Operations',
+    name: 'Operations',
+    description: 'Plan venues, coordinate schedules and keep a hackathon running through the night.',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334612/13/part_2/img_5078.webp',
+    fallbackImage: assetUrl('/assets/club/events/sandbox-venue.png'),
+  },
+  {
+    id: 'Media',
+    name: 'Media',
+    description: 'Photograph the action and turn the work of our members into stories for the campus.',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334231/13/part_1/img_1232.webp',
+    fallbackImage: assetUrl('/assets/club/events/event-3.jpg'),
+  },
+  {
+    id: 'Cultural',
+    name: 'Cultural',
+    description: 'Host activities and give students a first way into the community through games and events.',
+    image: 'https://res.cloudinary.com/dyiohvauq/image/upload/v1769334517/13/part_1/img_4940.webp',
+    fallbackImage: assetUrl('/assets/club/events/glitchcraft.png'),
+  },
+] as const;
+
+export const AEGIS_FEATURED_PROJECTS = [
+  {
+    title: 'MalBox',
+    team: 'DedSec',
+    rank: 'Winner',
+    description:
+      'An isolated environment where analysts can observe suspicious software and classify threats using AI.',
+    stack: ['AI classification', 'Sandboxing', 'Threat detection'],
+  },
+  {
+    title: 'Binary Betrayal',
+    team: 'GrenckDevs',
+    rank: 'Second place',
+    description:
+      'A 3D learning game that puts players in realistic situations to practice ethical decision-making in cybersecurity.',
+    stack: ['3D graphics', 'Game logic', 'Simulation'],
+  },
+  {
+    title: 'Sentinel',
+    team: 'RecycleWin',
+    rank: 'Third place',
+    description:
+      'A developer toolkit for finding security problems while writing software and adopting safer defaults.',
+    stack: ['Developer tools', 'Secure coding', 'Code review'],
+  },
+] as const;
