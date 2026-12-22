@@ -531,19 +531,24 @@ footer a {
   overflow: hidden;
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--face), white 3%),
+    color-mix(in srgb, var(--face), white 4%),
     var(--face) 85%
   );
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-    inset 0 2px 1px rgba(255, 255, 255, 0.03);
-  animation: bootTile 0.55s ease-out both;
-  animation-delay: calc(0.15s + var(--distance) * 50ms);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 2px 1px rgba(255, 255, 255, 0.04);
+  animation: bootTile 0.45s ease-out both;
+  animation-delay: calc(var(--distance) * 35ms);
+}
+
+#home .cell0,
+#home .cell20 {
+  animation: none;
 }
 
 @keyframes bootTile {
   from {
-    opacity: 0;
-    scale: 0.94;
+    scale: 0.97;
+    filter: brightness(0.85);
   }
 }
 
@@ -1528,14 +1533,14 @@ footer {
     display: none;
   }
 
-  /* Mobile Option 2 Bento Grid — 2 columns x 5 rows (7 spacious tiles instead of 25 strips) */
+  /* Mobile Option 2 Hero — faithful shield + AEGIS centerpiece with uncrowded 7-panel grid */
   #home {
     --nav: 64px;
     --in: 12px;
-    --radius: 16px;
+    --radius: 14px;
     margin-top: 0;
     height: calc(100svh - var(--nav));
-    min-height: 612px;
+    min-height: 570px;
     padding: 0;
   }
 
@@ -1543,77 +1548,94 @@ footer {
   #home .heroCopy,
   #home .readout,
   #home .actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 84px 74px minmax(282px, 1fr) 92px 68px;
-    gap: 6px;
-    padding: 6px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: 92px minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) 74px;
+    gap: 4px;
+    padding: 4px;
   }
 
-  #home .cell:nth-child(n + 8) {
+  #home .cell1,
+  #home .cell3,
+  #home .cell5,
+  #home .cell6,
+  #home .cell7,
+  #home .cell8,
+  #home .cell9,
+  #home .cell10,
+  #home .cell11,
+  #home .cell13,
+  #home .cell14,
+  #home .cell15,
+  #home .cell16,
+  #home .cell17,
+  #home .cell18,
+  #home .cell19,
+  #home .cell21,
+  #home .cell23 {
     display: none;
   }
 
   #home .cell0 {
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / 2 / 3;
     background: var(--primary);
     color: var(--ink);
-  }
-
-  #home .cell1 {
-    grid-area: 1 / 2;
   }
 
   #home .cell2 {
-    grid-area: 2 / 1 / 3 / 3;
-    background: linear-gradient(155deg, color-mix(in srgb, var(--primary) 7%, var(--face)), var(--face));
-  }
-
-  #home .cell3 {
-    grid-area: 3 / 1 / 4 / 3;
-    border-radius: 20px;
-    background: radial-gradient(
-      ellipse at 50% 48%,
-      color-mix(in srgb, var(--primary) 13%, var(--face)),
-      var(--face) 78%
-    );
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 26%, transparent);
+    grid-area: 1 / 3 / 2 / 4;
   }
 
   #home .cell4 {
-    grid-area: 4 / 1 / 5 / 3;
+    grid-area: 1 / 4 / 2 / 6;
   }
 
-  #home .cell5 {
-    grid-area: 5 / 1;
+  #home .cell12 {
+    grid-area: 2 / 1 / 5 / 6;
+    border-radius: 18px;
+    background: radial-gradient(
+      ellipse at 50% 44%,
+      color-mix(in srgb, var(--primary) 12%, var(--face)),
+      var(--face) 78%
+    );
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+
+  #home .cell20 {
+    grid-area: 5 / 1 / 6 / 3;
     background: var(--primary);
     color: var(--ink);
   }
 
-  #home .cell6 {
-    grid-area: 5 / 2;
-    background: color-mix(in srgb, var(--face), var(--primary) 10%);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent);
+  #home .cell22 {
+    grid-area: 5 / 3 / 6 / 4;
+  }
+
+  #home .cell24 {
+    grid-area: 5 / 4 / 6 / 6;
   }
 
   #home .kicker {
-    grid-area: 1 / 1;
+    grid-area: 1 / 1 / 2 / 3;
     background: transparent;
     color: var(--ink);
-    font-size: 11px;
-    padding: 12px;
+    font-size: clamp(10px, 2.7vw, 13px);
+    letter-spacing: -0.02em;
+    padding: 11px;
     margin: 0;
   }
 
   #home .kicker svg {
-    height: 22px;
+    height: min(6.2cqh, 24px);
   }
 
   #home .readout > span:last-child {
-    grid-area: 1 / 2;
+    grid-area: 1 / 4 / 2 / 6;
     align-self: flex-start;
-    justify-self: end;
-    font-size: 11px;
-    padding: 12px 12px 4px;
+    justify-self: flex-end;
+    font-size: clamp(10px, 2.4vw, 12px);
+    letter-spacing: 0.02em;
+    padding: 11px 11px 2px;
+    gap: 6px;
   }
 
   #home .readout > span:nth-child(2) {
@@ -1621,57 +1643,94 @@ footer {
   }
 
   #home .subtitle {
-    grid-area: 1 / 2;
+    grid-area: 1 / 4 / 2 / 6;
     align-self: flex-end;
-    justify-self: end;
+    justify-self: flex-end;
     text-align: right;
-    font-size: clamp(12.5px, 3.5vw, 15px);
-    line-height: 1.15;
-    max-width: 100%;
-    padding: 4px 12px 12px;
+    font-size: clamp(13px, 4vw, 18px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: none;
+    padding: 2px 11px 11px;
+  }
+
+  #home .sculpture {
+    width: min(88vw, 52cqh);
+    top: 46%;
+  }
+
+  #home h1 {
+    grid-area: 3 / 1 / 4 / 6;
+    align-self: center;
+    font-size: min(19vw, 15cqh);
+    padding: 0 2px;
+  }
+
+  #home .letter {
+    height: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+    -webkit-text-stroke: 1px rgba(10, 16, 20, 0.75);
   }
 
   #home .heroCopy p {
-    grid-area: 4 / 1 / 5 / 3;
-    align-self: flex-start;
-    font-size: 12px;
-    line-height: 1.35;
-    padding: 12px 14px 4px;
-    max-width: 100%;
+    grid-area: 4 / 1 / 5 / 6;
+    align-self: flex-end;
+    text-align: center;
+    font-size: clamp(12px, 3.2vw, 15px);
+    line-height: 1.32;
+    padding: 10px 5% 12px;
+    max-width: none;
+    color: var(--text);
+    text-shadow: 0 1px 4px #000, 0 0 10px #000;
+    background: linear-gradient(transparent, rgba(2, 8, 11, 0.8));
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
   }
 
   #home .actions a {
-    grid-area: 5 / 1;
+    grid-area: 5 / 1 / 6 / 3;
     background: transparent;
     color: var(--ink);
     border-radius: var(--radius);
-    font-size: 13.5px;
-    padding: 12px;
+    font-size: clamp(13px, 3.6vw, 17px);
+    justify-content: flex-start;
+    padding: 10px 11px;
   }
 
   #home .actions button {
-    grid-area: 5 / 2;
+    grid-area: 5 / 4 / 6 / 6;
     background: transparent;
     box-shadow: none;
     border-radius: var(--radius);
-    font-size: 13.5px;
-    padding: 12px;
+    font-size: clamp(13px, 3.6vw, 17px);
+    justify-content: flex-start;
+    gap: 0;
+    padding: 10px 11px;
   }
 
   #home .actions svg {
-    width: 18px;
-    top: 12px;
-    right: 12px;
+    width: min(6.2vw, 22px);
+    top: 10px;
+    right: 10px;
+    pointer-events: none;
   }
 
   #home .readout a {
-    grid-area: 4 / 1 / 5 / 3;
-    align-self: flex-end;
-    justify-self: flex-start;
-    flex-direction: row;
-    gap: 6px;
-    font-size: 11px;
-    padding: 4px 14px 10px;
+    grid-area: 5 / 3 / 6 / 4;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    font-size: 0;
+    padding: 0;
+  }
+
+  #home .readout a svg {
+    width: 22px;
+    height: 22px;
   }
 
   .projects {
@@ -1748,13 +1807,17 @@ footer {
     min-height: 38px;
   }
   #home .heroCopy p {
-    font-size: 11px;
-    padding: 8px;
+    font-size: 11.5px;
+    padding: 8px 10px 10px;
+  }
+  #home .kicker {
+    padding: 9px;
+    font-size: 9.5px;
   }
   #home .actions a,
   #home .actions button {
     font-size: 12px;
-    padding: 8px;
+    padding: 8px 9px;
   }
 }
 
@@ -1785,11 +1848,6 @@ footer {
 
 .event-filters { justify-content: flex-start; }
 .event-category { display: inline-block; margin-top: 12px; font: 600 11px / 1.4 var(--mono); color: var(--soft); letter-spacing: 0.04em; }
-.nav-control-label { font: 500 13px / 1 var(--body); }
-
-@media (max-width: 1200px) {
-  .nav-control-label { display: none; }
-}
 
 @media (max-height: 540px) and (min-width: 761px) {
   #home .heroCopy p {
@@ -1798,29 +1856,6 @@ footer {
     line-height: 1.22;
     padding: 8px 10px;
     max-width: 100%;
-  }
-}
-
-@media (max-width: 760px) {
-  #home h1 {
-    grid-area: 2 / 1 / 3 / 3;
-    width: 100%;
-    justify-self: center;
-    align-self: center;
-    padding: 0 14px;
-    font-size: clamp(34px, 11vw, 56px);
-  }
-  #home .letter {
-    height: auto;
-  }
-  #home .subtitle {
-    grid-area: 1 / 2;
-    align-self: flex-end;
-    padding: 4px 12px 12px;
-  }
-  #home .sculpture {
-    top: 50%;
-    width: min(56vw, 240px);
   }
 }
 

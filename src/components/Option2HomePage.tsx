@@ -14,7 +14,7 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
       <section id="home" className="hero" aria-label="AEGIS Home">
         <div className="glow" aria-hidden="true" />
 
-        {/* 5x5 Bento Matrix Grid on desktop, 7-tile Bento Grid on mobile */}
+        {/* 5x5 Bento Matrix Grid on desktop; consolidated 7-panel Option 2 grid on mobile */}
         <div className="matrixTiles" aria-hidden="true">
           {Array.from({ length: 25 }, (_, i) => {
             const distance = Math.abs((i % 5) - 2) + Math.abs(Math.floor(i / 5) - 2);

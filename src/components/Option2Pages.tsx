@@ -362,9 +362,9 @@ export function Option2EventsPage({ onOpenModal }: PageModalProps) {
                 <button
                   type="button"
                   onClick={() => onOpenModal({ event: evt })}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-2 font-mono text-xs font-bold text-[var(--ink)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 py-2 font-mono text-xs hover:border-[var(--primary)] hover:text-[var(--primary)]"
                 >
-                  View details ↗
+                  Inspect ↗
                 </button>
                 {evt.title.toUpperCase().includes('SANDBOX') && (
                   <Link
