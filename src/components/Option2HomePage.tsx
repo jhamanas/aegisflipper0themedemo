@@ -51,11 +51,6 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
 
           <div className="subtitle">Cyber Security Club</div>
 
-          <p>
-            The official club of the Department of Cyber Security, Dayananda Sagar College of
-            Engineering.
-          </p>
-
           <div className="actions">
             <Link to="/events">
               <span>Explore events</span>
