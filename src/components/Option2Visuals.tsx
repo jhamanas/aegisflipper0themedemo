@@ -182,32 +182,6 @@ export function ProjectDotCanvas({ index }: { index: number }) {
   return <canvas width={600} height={480} ref={canvasRef} aria-hidden="true" />;
 }
 
-export function OrbitMetricSvg({ variant = 0 }: { variant?: 0 | 1 }) {
-  return (
-    <svg viewBox="0 0 400 230" fill="none" aria-hidden="true" className={`orbit v${variant}`}>
-      {Array.from({ length: 17 }, (_, i) => (
-        <g key={i} style={{ ['--n' as string]: i }}>
-          <ellipse
-            cx="200"
-            cy="115"
-            rx={variant === 0 ? 10 + i * 11 : 168}
-            ry={variant === 0 ? 96 : 42}
-            transform={variant === 0 ? undefined : `rotate(${i * 10} 200 115)`}
-            stroke="currentColor"
-            strokeOpacity="0.32"
-          />
-          <circle
-            cx={variant === 0 ? 24 + i * 22 : 200 + 168 * Math.cos(i * 0.37)}
-            cy={variant === 0 ? 115 : 115 + 90 * Math.sin(i * 0.37)}
-            r="3.3"
-            fill="var(--accent)"
-          />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 interface SafePhotoProps {
   src: string;
   fallbackSrc?: string;

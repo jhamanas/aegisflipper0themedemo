@@ -32,7 +32,6 @@ import { assetUrl } from '../utils/assetUrl';
 import type { Option2ModalPayload } from './Option2HeaderDock';
 import {
   HorizonWaveField,
-  OrbitMetricSvg,
   ProjectDotCanvas,
   SafePhoto,
 } from './Option2Visuals';
@@ -42,18 +41,10 @@ interface PageModalProps {
 }
 
 /* =========================================================
-   1. ABOUT, JOURNEY METRICS, ACTIVITIES & FOUR SQUADS PAGE
+   1. ABOUT, ACTIVITIES & FOUR SQUADS PAGE
    ========================================================= */
 export function Option2AboutPage() {
   const [activeDomainIdx, setActiveDomainIdx] = useState(0);
-
-  const metrics = [
-    { label: 'Directory profiles', value: AEGIS_MEMBERS.length, to: '/team', isOrbit: false },
-    { label: 'Events hosted', value: AEGIS_EVENTS.length, to: '/events', isOrbit: true },
-    { label: 'Achievements', value: AEGIS_ACHIEVEMENTS.length, to: '/achievements', isOrbit: false },
-    { label: 'Club teams', value: AEGIS_DOMAINS.length, to: '#domains', isOrbit: true },
-    { label: 'Featured builds', value: AEGIS_FEATURED_PROJECTS.length, to: '/projects', isOrbit: false },
-  ];
 
   return (
     <div className="mint">
@@ -91,52 +82,8 @@ export function Option2AboutPage() {
         </div>
       </section>
 
-      {/* Metrics Bento Grid */}
-      <section id="journey" className="wrap pt-0">
-        <div className="center">
-          <small>Our journey</small>
-          <h2>The club in numbers</h2>
-        </div>
-
-        <div className="metrics">
-          {metrics.map((m, idx) => {
-            const cardClass = `metric m${idx} ${idx % 2 === 0 ? '' : ''}`;
-            const inner = (
-              <>
-                <span className="font-mono text-xs tracking-wider uppercase">{m.label}</span>
-                <b>{m.value}</b>
-                {m.isOrbit ? (
-                  <OrbitMetricSvg variant={idx === 1 ? 1 : 0} />
-                ) : (
-                  <div className="bars" aria-hidden="true">
-                    {Array.from({ length: 24 }, (_, bi) => (
-                      <i
-                        key={bi}
-                        style={{
-                          ['--n' as string]: bi,
-                          height: `${20 + 64 * Math.abs(Math.sin(bi * 0.28 + idx))}%`,
-                        }}
-                      />
-                    ))}
-                  </div>
-                )}
-              </>
-            );
-            return m.to.startsWith('#') ? (
-              <a key={m.label} href={m.to} className={cardClass}>
-                {inner}
-              </a>
-            ) : (
-              <Link key={m.label} to={m.to} className={cardClass}>
-                {inner}
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
       {/* What We Do Chapters */}
-      <section id="activities" className="wrap pt-2">
+      <section id="activities" className="wrap pt-0">
         <div className="center">
           <small>Inside {AEGIS_OPTION2_COPY.name}</small>
           <h2>What we do</h2>
