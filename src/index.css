@@ -420,10 +420,65 @@ footer a {
   margin-left: auto;
 }
 
+.popup.console-popup {
+  width: min(420px, 92vw);
+}
+
+.console-status {
+  display: grid;
+  gap: 4px;
+  font: 13px / 1.5 var(--body);
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.console-status strong {
+  color: var(--light);
+  font-weight: 600;
+}
+
+.console-status span {
+  font-family: var(--mono);
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.console-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.console-chips button {
+  font: 500 12px / 1 var(--mono);
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: color-mix(in srgb, var(--secondary) 55%, transparent);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.console-chips button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
 .popup pre {
   white-space: pre-wrap;
-  font: 12.5px / 1.7 var(--mono);
+  font: 12.5px / 1.6 var(--mono);
   color: var(--primary);
+}
+
+.popup pre.console-output {
+  font: 12.5px / 1.55 var(--mono);
+  color: var(--text);
+  background: color-mix(in srgb, var(--secondary) 45%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
 }
 
 .popup .typeChoice {
