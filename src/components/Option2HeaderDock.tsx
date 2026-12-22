@@ -293,7 +293,7 @@ export function Option2HeaderDock({
 
           {openPanel === 'console' && (
             <>
-              <small>Quick Console · Beginner Friendly</small>
+              <small>Quick Console</small>
               <div className="console-status">
                 <div>
                   <strong>Current page:</strong> {currentRoute.label}{' '}
