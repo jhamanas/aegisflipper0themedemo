@@ -274,7 +274,6 @@ export function Option2HeaderDock({
           <Link
             key={route.id}
             to={route.path}
-            aria-current={location.pathname === route.path ? 'page' : undefined}
             className={location.pathname === route.path ? 'selected' : ''}
             onClick={closePopup}
           >
@@ -291,7 +290,6 @@ export function Option2HeaderDock({
         onClick={() => togglePanel('console')}
       >
         <Terminal size={20} />
-        <span className="nav-control-label">Terminal</span>
       </button>
 
       <button
@@ -302,7 +300,6 @@ export function Option2HeaderDock({
       >
         <i className="beacon" />
         <Palette size={15} />
-        <span className="nav-control-label">Theme</span>
       </button>
 
       <button
@@ -312,7 +309,7 @@ export function Option2HeaderDock({
         aria-expanded={openPanel === 'fonts'}
         onClick={() => togglePanel('fonts')}
       >
-        Aa <span className="nav-control-label">Font</span>
+        Aa
       </button>
 
       <button
@@ -322,7 +319,6 @@ export function Option2HeaderDock({
         onClick={() => togglePanel('menu')}
       >
         <LayoutGrid size={21} />
-        <span className="nav-control-label">Menu</span>
       </button>
 
       <button

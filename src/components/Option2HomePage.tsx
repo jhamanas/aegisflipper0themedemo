@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AEGIS_OPTION2_COPY } from '../data/aegisClubData';
 import type { Option2ModalPayload } from './Option2HeaderDock';
-import { AtlasIcon, HandheldHero } from './Option2Visuals';
+import { AtlasIcon, ChromeShieldSculpture } from './Option2Visuals';
 
 interface Option2HomePageProps {
   onOpenModal: (payload: Option2ModalPayload) => void;
@@ -65,7 +65,8 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
           </div>
         </div>
 
-        <HandheldHero />
+        {/* Orbiting Radar + Floating Brushed Chrome Shield */}
+        <ChromeShieldSculpture />
 
         {/* Bottom Telemetry Readout */}
         <div className="readout">

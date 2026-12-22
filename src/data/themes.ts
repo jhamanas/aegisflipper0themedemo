@@ -20,11 +20,11 @@ export interface Option2Theme {
 export const OPTION2_THEMES: Option2Theme[] = [
   {
     id: 'Neon Green',
-    primary: '#79e593',
+    primary: '#39FF14',
     background: '#0B0F14',
     secondary: '#1F2937',
     text: '#E5E7EB',
-    accent: '#79e593',
+    accent: '#39FF14',
     card: '#1F2937',
     gradientStart: '#0B0F14',
     gradientEnd: '#1F2937',
