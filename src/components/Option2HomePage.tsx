@@ -71,9 +71,9 @@ export function Option2HomePage({ onOpenModal }: Option2HomePageProps) {
 
         {/* Bottom Telemetry Readout */}
         <div className="readout">
-          <Link to="/about" aria-label="Open About & Modules">
+          <Link to="/about" aria-label="ABOUT">
             <ArrowDown size={16} />
-            <span>Open About &amp; Modules</span>
+            <span>ABOUT</span>
           </Link>
         </div>
       </section>
