@@ -242,13 +242,21 @@ export function Option2AboutPage() {
    ========================================================= */
 export function Option2EventsPage({ onOpenModal }: PageModalProps) {
   const [showUpcoming, setShowUpcoming] = useState(false);
+  const [category, setCategory] = useState('All');
+  const categories = ['All', 'Hackathons', 'CTFs', 'Festivals'];
+  const upcomingCount = AEGIS_EVENTS.filter((event) => event.status === 'upcoming').length;
 
   const filteredEvents = useMemo(
     () =>
-      showUpcoming
+      (showUpcoming
         ? AEGIS_EVENTS.filter((e) => e.status === 'upcoming')
-        : AEGIS_EVENTS.filter((e) => e.status === 'completed'),
-    [showUpcoming]
+        : AEGIS_EVENTS.filter((e) => e.status === 'completed')).filter((event) => {
+          if (category === 'All') return true;
+          if (category === 'Hackathons') return event.type.includes('HACKATHON');
+          if (category === 'CTFs') return event.type === 'CAPTURE THE FLAG';
+          return event.type === 'TECH FEST';
+        }),
+    [showUpcoming, category]
   );
 
   return (
@@ -282,7 +290,7 @@ export function Option2EventsPage({ onOpenModal }: PageModalProps) {
                 : 'text-[var(--soft)] hover:text-[var(--text)]'
             }`}
           >
-            Upcoming (0)
+            Upcoming ({upcomingCount})
           </button>
         </div>
 
@@ -291,12 +299,20 @@ export function Option2EventsPage({ onOpenModal }: PageModalProps) {
         </Link>
       </div>
 
+      <div className="filters event-filters" aria-label="Filter events by category">
+        {categories.map((item) => (
+          <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>
+            {item}
+          </button>
+        ))}
+      </div>
+
       {filteredEvents.length === 0 ? (
         <div className="soon rounded-2xl border border-[var(--faint)] p-10 text-center">
           <div className="space-y-3">
-            <small className="text-[var(--light)]">Upcoming Schedule</small>
+            <small className="text-[var(--light)]">{showUpcoming ? 'Upcoming Schedule' : 'No matching events'}</small>
             <p className="mx-auto max-w-md text-base">
-              New event dates will be announced soon on{' '}
+              {showUpcoming ? 'New event dates will be announced soon on ' : 'No events match this category. Try another filter or visit '}
               <a
                 href={AEGIS_CONTACT.socials[2].url}
                 target="_blank"
@@ -337,6 +353,7 @@ export function Option2EventsPage({ onOpenModal }: PageModalProps) {
                   </span>
                 </div>
 
+                <span className="event-category">{evt.type} · {evt.duration}</span>
                 <h3 className="mt-2.5 text-2xl font-bold">{evt.title}</h3>
                 <p className="mt-2 text-sm opacity-85">{evt.description}</p>
               </div>
@@ -345,9 +362,9 @@ export function Option2EventsPage({ onOpenModal }: PageModalProps) {
                 <button
                   type="button"
                   onClick={() => onOpenModal({ event: evt })}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 py-2 font-mono text-xs hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-2 font-mono text-xs font-bold text-[var(--ink)]"
                 >
-                  Inspect ↗
+                  View details ↗
                 </button>
                 {evt.title.toUpperCase().includes('SANDBOX') && (
                   <Link

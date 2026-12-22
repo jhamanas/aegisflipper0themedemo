@@ -71,7 +71,7 @@ export function Option2Footer({ onOpenModal }: Option2FooterProps) {
 
           <div>
             <h3 className="mb-3 text-xl font-semibold">Pages</h3>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+            <div className="footer-pages-grid grid grid-cols-2 gap-x-4 gap-y-2">
               {OPTION2_ROUTES.map((route) => (
                 <Link
                   key={route.id}
