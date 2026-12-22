@@ -1,6 +1,5 @@
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ImageOff, MoveRight } from 'lucide-react';
+import { ImageOff } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { assetUrl } from '../utils/assetUrl';
 
 const SHIELD_PATHS = [
@@ -26,55 +25,6 @@ export function AtlasIcon() {
       <ellipse rx="14" ry="29" />
       <path d="M0 -29V29 M-29 0H29 M-24 -16Q0 -6 24 -16 M-24 16Q0 6 24 16" />
     </svg>
-  );
-}
-
-const HANDHELD_PAGES = [
-  { label: 'About', path: '/about' },
-  { label: 'Events', path: '/events' },
-  { label: 'Projects', path: '/projects' },
-  { label: 'Gallery', path: '/gallery' },
-];
-
-/** A decorative handheld with a usable page selector. */
-export function HandheldHero() {
-  const [selected, setSelected] = useState(0);
-  const navigate = useNavigate();
-  const step = (delta: number) =>
-    setSelected((index) => (index + delta + HANDHELD_PAGES.length) % HANDHELD_PAGES.length);
-
-  return (
-    <div className="handheld-hero" aria-label="AEGIS page selector">
-      <div className="handheld-shell">
-        <div className="handheld-top" aria-hidden="true"><i /> AEGIS ZERO <span>01</span></div>
-        <div className="handheld-bezel">
-          <div className="handheld-screen">
-            <div className="handheld-status"><ShieldBadgeSvg /> <span>PAGE MENU</span></div>
-            {HANDHELD_PAGES.map((page, index) => (
-              <button
-                key={page.path}
-                type="button"
-                aria-pressed={selected === index}
-                onClick={() => setSelected(index)}
-              >
-                <span>{page.label}</span><span>0{index + 1}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="handheld-controls">
-          <div className="handheld-pad">
-            <button className="pad-up" type="button" aria-label="Previous page" onClick={() => step(-1)}><ChevronUp size={15} /></button>
-            <button className="pad-left" type="button" aria-label="Previous page" onClick={() => step(-1)}><ChevronLeft size={15} /></button>
-            <button className="pad-center" type="button" aria-label={`Open ${HANDHELD_PAGES[selected].label}`} onClick={() => navigate(HANDHELD_PAGES[selected].path)}>OK</button>
-            <button className="pad-right" type="button" aria-label="Next page" onClick={() => step(1)}><ChevronRight size={15} /></button>
-            <button className="pad-down" type="button" aria-label="Next page" onClick={() => step(1)}><ChevronDown size={15} /></button>
-          </div>
-          <span>SELECT<br />TO OPEN</span>
-        </div>
-        <Link className="handheld-open" to={HANDHELD_PAGES[selected].path}>Open {HANDHELD_PAGES[selected].label} <MoveRight size={14} /></Link>
-      </div>
-    </div>
   );
 }
 
